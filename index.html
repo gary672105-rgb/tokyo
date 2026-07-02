@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>崴孟東京幸福旅遊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: #EDE6D9; }
+  ::-webkit-scrollbar { display: none; }
+  input, textarea, select { font-family: 'Noto Sans TC', sans-serif; }
+
+  @keyframes modalPop { from { transform: scale(0.94) translateY(10px); } to { transform: scale(1) translateY(0); } }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .page-bg { min-height: 100vh; min-height: 100dvh; background: #EDE6D9; display: flex; justify-content: center; font-family: 'Noto Sans TC', sans-serif; }
+  .app-shell { width: 100%; max-width: 480px; min-height: 100vh; min-height: 100dvh; background: #FBF6EE; position: relative; display: flex; flex-direction: column; box-shadow: 0 0 60px rgba(60,40,20,0.10); }
+
+  /* ===== 點擊回饋 ===== */
+  .press98:active { transform: scale(0.98); }
+  .press96:active { transform: scale(0.96); }
+  .press95:active { transform: scale(0.95); }
+  .press94:active { transform: scale(0.94); }
+  .press90:active { transform: scale(0.90); }
+  .press85:active { transform: scale(0.85); }
+
+  /* ===== Header ===== */
+  .app-header { flex-shrink: 0; padding: max(20px, env(safe-area-inset-top)) 20px 16px; display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 1px solid #EAE0CF; }
+  .trip-title { font-family: 'Noto Serif TC', serif; font-size: 21px; font-weight: 600; color: #3E3128; letter-spacing: 0.5px; }
+  .trip-dates { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: #9C8A72; margin-top: 4px; letter-spacing: 1.5px; }
+  .sync-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+  .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: #C6ACA0; }
+  .sync-dot.saving { animation: pulseDot 1s ease-in-out infinite; }
+  .sync-label { font-size: 11px; color: #A99A85; }
+  .profile-mini { cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 3px 8px rgba(90,65,35,0.2); background-size: cover; background-position: center; }
+  .avatar-initial { font-family: 'Noto Serif TC', serif; font-size: 16px; color: #fff; }
+  .profile-name { font-size: 10px; color: #9C8A72; max-width: 52px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ===== 內容區 ===== */
+  .page-content { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 18px 18px 110px; }
+  .section-title { font-family: 'Noto Serif TC', serif; font-size: 16px; color: #6B5A47; margin-bottom: 14px; }
+  .section-title.gap { margin: 18px 0 14px; }
+  .card { background: #FFFDF9; border-radius: 20px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(120,95,60,0.08); border: 1px solid #F0E7D6; }
+  .row-between { display: flex; align-items: center; justify-content: space-between; }
+  .muted-12 { font-size: 12px; color: #9C8A72; }
+  .muted-13 { font-size: 13px; color: #9C8A72; }
+
+  .tag { font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; flex-shrink: 0; letter-spacing: 0.5px; }
+
+  .input { width: 100%; border: 1px solid #EFE5D2; background: #FBF7EF; border-radius: 12px; padding: 10px 12px; font-size: 14px; color: #3E3128; outline: none; }
+  .field { margin-bottom: 12px; }
+  .field-label { font-size: 12px; color: #9C8A72; margin-bottom: 6px; }
+  .btn-primary { text-align: center; padding: 13px; border-radius: 14px; background: #8B6F4E; color: #FBF6EE; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+  .btn-primary.disabled { background: #D9CFBC; pointer-events: none; cursor: default; }
+
+  /* ===== 班機票卡 ===== */
+  .flight-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 8px; }
+  .flight-top-left { display: flex; align-items: center; gap: 8px; }
+  .flight-date { font-size: 12.5px; color: #9C8A72; }
+  .flight-no { font-family: 'Noto Serif TC', serif; font-size: 13px; color: #6B5A47; font-weight: 600; }
+  .flight-route { display: flex; align-items: center; justify-content: space-between; padding: 6px 22px 14px; }
+  .flight-code { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; color: #3E3128; }
+  .flight-city { font-size: 11px; color: #9C8A72; }
+  .flight-line { display: flex; align-items: center; gap: 0; flex: 1; justify-content: center; padding: 0 10px; }
+  .flight-line .line { width: 100%; max-width: 60px; height: 1px; background: #DED0B4; }
+  .flight-line .arrow { width: 0; height: 0; border-top: 3px solid transparent; border-bottom: 3px solid transparent; border-left: 6px solid #B08E63; flex-shrink: 0; }
+  .perf { position: relative; height: 0; }
+  .perf-line { border-top: 2px dashed #E5DAC3; }
+  .perf-hole { position: absolute; top: -11px; width: 22px; height: 22px; border-radius: 50%; background: #FBF6EE; }
+  .perf-hole.left { left: -11px; }
+  .perf-hole.right { right: -11px; }
+  .flight-bottom { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; }
+  .flight-times { font-size: 12.5px; color: #5B4C3C; line-height: 1.6; }
+  .flight-times b { font-weight: 600; color: #3E3128; }
+  .ticket-btn { font-size: 12.5px; font-weight: 600; color: #FBF6EE; background: #8B6F4E; padding: 8px 14px; border-radius: 999px; text-decoration: none; }
+  .ticket-btn.disabled { background: #D9CFBC; pointer-events: none; opacity: 0.7; }
+
+  /* ===== 住宿卡 ===== */
+  .hotel-card { padding: 18px; }
+  .hotel-name { font-family: 'Noto Serif TC', serif; font-size: 15.5px; font-weight: 600; color: #3E3128; margin-bottom: 12px; }
+  .hotel-io { display: flex; gap: 24px; margin-bottom: 14px; }
+  .hotel-io-label { font-size: 11px; color: #9C8A72; margin-bottom: 2px; }
+  .hotel-io-val { font-size: 13px; color: #5B4C3C; }
+  .map-row { display: flex; gap: 14px; margin-bottom: 14px; }
+  .map-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .hotel-addr { font-size: 13px; color: #5B4C3C; line-height: 1.5; margin-bottom: 4px; }
+  .hotel-phone { font-size: 12px; color: #9C8A72; }
+  .hotel-conf { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px dashed #EFE5D2; }
+  .hotel-conf-label { font-size: 11.5px; color: #9C8A72; }
+  .conf-code { font-family: 'Cormorant Garamond', serif; font-size: 16px; letter-spacing: 1.5px; color: #8B6F4E; font-weight: 600; }
+
+  /* ===== 地圖方塊（1:1） ===== */
+  .map-square { width: 92px; height: 92px; flex-shrink: 0; border-radius: 16px; position: relative; display: block; text-decoration: none;
+    background: repeating-linear-gradient(0deg, #E4E9DD, #E4E9DD 11px, #DCE3D3 11px, #DCE3D3 12px), repeating-linear-gradient(90deg, #E4E9DD, #E4E9DD 11px, #DCE3D3 11px, #DCE3D3 12px);
+    border: 1px solid #D6DECB; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4); }
+  .pin-dot { position: absolute; width: 16px; height: 16px; border-radius: 50% 50% 50% 0; background: #8E9B7E; top: 30px; left: 38px; transform: rotate(-45deg); box-shadow: 0 2px 6px rgba(80,95,60,0.35); }
+  .pin-stem { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #FBF6EE; top: 36px; left: 43px; }
+
+  /* ===== 記帳表單 ===== */
+  .form-card { padding: 18px; }
+  .form-title { font-size: 14px; color: #3E3128; font-weight: 600; margin-bottom: 14px; }
+  .split-all { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12.5px; color: #8B6F4E; }
+  .checkbox { width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid #D9CFBC; background: transparent; transition: all 0.2s ease; }
+  .checkbox.on { border: none; background: #8B6F4E; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .benef-chip { font-size: 12.5px; padding: 6px 12px; border-radius: 999px; cursor: pointer; background: #F5EEE0; color: #8A7250; transition: all 0.2s ease; }
+  .benef-chip.on { background: #8B6F4E; color: #FBF6EE; }
+  .amount-row { display: flex; gap: 10px; margin-bottom: 12px; }
+  .currency-toggle { display: flex; border-radius: 12px; overflow: hidden; border: 1px solid #EFE5D2; height: 38px; }
+  .cur-opt { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; background: #FBF7EF; color: #8A7250; transition: all 0.2s ease; padding: 0 14px; }
+  .cur-opt.on { background: #8B6F4E; color: #FBF6EE; }
+
+  /* ===== 結算看板 ===== */
+  .board { background: linear-gradient(135deg, #F3E8D3, #EDE0C8); border-radius: 20px; padding: 18px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(150,120,70,0.10); }
+  .board-title { font-family: 'Noto Serif TC', serif; font-size: 15px; color: #7C5A38; font-weight: 600; margin-bottom: 12px; }
+  .balance-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .balance-chip { font-size: 12px; padding: 6px 12px; border-radius: 999px; font-weight: 600; }
+  .settle-row { display: flex; align-items: center; justify-content: space-between; background: #FFFDF9; border-radius: 12px; padding: 11px 14px; margin-bottom: 8px; }
+  .settle-text { font-size: 13.5px; color: #3E3128; }
+  .settle-amt { font-family: 'Noto Serif TC', serif; font-size: 14.5px; font-weight: 700; color: #7C5A38; }
+  .settle-clear { font-size: 13px; color: #8A7250; text-align: center; padding: 10px 0; }
+
+  .expense-caption { font-size: 12.5px; color: #9C8A72; margin-bottom: 8px; }
+  .expense-row { display: flex; align-items: center; justify-content: space-between; background: #FFFDF9; border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; border: 1px solid #F0E7D6; }
+  .expense-item { font-size: 13.5px; color: #3E3128; font-weight: 500; }
+  .expense-meta { font-size: 11.5px; color: #9C8A72; margin-top: 2px; }
+  .expense-amt { font-family: 'Noto Serif TC', serif; font-size: 14px; color: #5B4C3C; font-weight: 600; }
+  .expense-del { font-size: 15px; color: #C7B79A; cursor: pointer; padding: 2px 4px; }
+  .expense-empty { font-size: 12.5px; color: #B7A98F; text-align: center; padding: 14px 0; }
+
+  /* ===== 行程頁 ===== */
+  .day-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; }
+  .day-pill { flex: 0 0 auto; min-width: 58px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 10px 6px; border-radius: 14px; cursor: pointer; background: #F5EEE0; transition: background 0.3s ease; }
+  .day-pill .num { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; font-weight: 600; color: #BBAB92; transition: color 0.3s ease; }
+  .day-pill .lbl { font-size: 10.5px; color: #C2B49B; transition: color 0.3s ease; }
+  .day-pill.active { background: #EFE0C6; }
+  .day-pill.active .num, .day-pill.active .lbl { color: #8B6F4E; }
+
+  .day-heading { font-family: 'Noto Serif TC', serif; font-size: 16px; color: #6B5A47; margin-bottom: 14px; display: flex; align-items: baseline; gap: 8px; }
+  .day-label { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-style: italic; color: #B08E63; }
+  .total-card { background: linear-gradient(135deg, #F3E8D3, #EDE0C8); border-radius: 18px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(150,120,70,0.10); }
+  .total-label { font-size: 13px; color: #8A7250; letter-spacing: 0.5px; }
+  .total-amt { font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 700; color: #7C5A38; }
+
+  .spot-card { background: #FFFDF9; border-radius: 18px; margin-bottom: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(120,95,60,0.06); border: 1px solid #F0E7D6; }
+  .spot-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px; cursor: pointer; }
+  .spot-name { flex: 1; font-size: 15px; color: #3E3128; font-weight: 500; }
+  .chevron { width: 7px; height: 7px; border-right: 2px solid #C7B79A; border-bottom: 2px solid #C7B79A; flex-shrink: 0; transform: rotate(-45deg); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+  .spot-card.open .chevron { transform: rotate(45deg); }
+  .spot-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .spot-panel > div { min-height: 0; overflow: hidden; }
+  .spot-panel-inner { padding: 2px 16px 18px; opacity: 0; transition: opacity 0.15s ease; }
+  .spot-card.open .spot-panel { grid-template-rows: 1fr; }
+  .spot-card.open .spot-panel-inner { opacity: 1; transition: opacity 0.35s ease 0.08s; }
+  .ticket-row { margin-bottom: 14px; }
+  .ticket-input-wrap { display: flex; align-items: center; gap: 4px; }
+  .ticket-input-wrap span { font-size: 14px; color: #B08E63; }
+  .ticket-input-wrap input { width: 80px; text-align: right; border: none; border-bottom: 1px solid #E4D9C4; background: transparent; font-size: 15px; color: #3E3128; padding: 4px 2px; outline: none; }
+  .addr { font-size: 13px; color: #5B4C3C; line-height: 1.5; }
+  .map-hint { font-size: 11px; color: #B08E63; margin-top: 6px; }
+  .map-info .muted-12 { margin-bottom: 4px; }
+  .note-input { resize: vertical; font-size: 13.5px; line-height: 1.6; }
+  .edited-by { font-size: 10.5px; color: #B7A98F; margin-top: 5px; text-align: right; }
+
+  /* ===== 設定頁 ===== */
+  .settings-card { padding: 18px; margin-bottom: 16px; }
+  .settings-title { font-size: 14px; color: #3E3128; font-weight: 600; margin-bottom: 4px; }
+  .settings-sub { font-size: 12px; color: #9C8A72; margin-bottom: 14px; }
+  .member-chip { font-size: 13px; padding: 7px 12px; border-radius: 999px; background: #F5EEE0; color: #6B5A47; display: flex; align-items: center; }
+  .member-x { margin-left: 6px; cursor: pointer; }
+  .member-add-row { display: flex; gap: 8px; }
+  .member-add-btn { padding: 10px 16px; border-radius: 12px; background: #8B6F4E; color: #FBF6EE; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .fund-row { display: flex; gap: 14px; }
+  .fund-input-wrap { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #E4D9C4; padding-bottom: 6px; }
+  .fund-input-wrap span { font-size: 14px; color: #B08E63; }
+  .fund-input-wrap input { width: 100%; border: none; background: transparent; font-size: 16px; color: #3E3128; outline: none; }
+
+  /* ===== Bottom tab bar ===== */
+  .tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 480px; background: rgba(251,246,238,0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid #EAE0CF; display: flex; padding: 8px 6px max(8px, env(safe-area-inset-bottom)); z-index: 20; }
+  .tab { flex: 1; text-align: center; padding: 10px 4px; border-radius: 14px; cursor: pointer; background: transparent; transition: background 0.3s ease; }
+  .tab .lbl { font-size: 13px; font-weight: 500; color: #BBAB92; transition: color 0.3s ease; }
+  .tab.active { background: #EFE0C6; }
+  .tab.active .lbl { font-weight: 700; color: #8B6F4E; }
+
+  /* ===== 匯率 FAB ===== */
+  .fab { position: fixed; right: 18px; bottom: 96px; width: 52px; height: 52px; border-radius: 50%; background: #8B6F4E; box-shadow: 0 6px 18px rgba(90,65,35,0.30); display: flex; align-items: center; justify-content: center; z-index: 25; cursor: pointer; }
+  .fab span { font-family: 'Noto Serif TC', serif; color: #FBF6EE; font-size: 17px; font-weight: 600; }
+  .currency-overlay { position: fixed; inset: 0; z-index: 24; }
+  .currency-pop { position: fixed; right: 18px; bottom: 158px; width: 230px; background: #FFFDF9; border-radius: 20px; padding: 18px; box-shadow: 0 10px 30px rgba(90,65,35,0.22); z-index: 26; animation: modalPop 0.25s ease both; border: 1px solid #F0E7D6; }
+  .currency-pop .title { font-family: 'Noto Serif TC', serif; font-size: 14px; color: #6B5A47; margin-bottom: 10px; }
+  .currency-pop input { width: 100%; border: 1px solid #EFE5D2; background: #FBF7EF; border-radius: 10px; padding: 9px 11px; font-size: 14px; color: #3E3128; outline: none; margin-bottom: 10px; }
+  .currency-pop .result { font-family: 'Noto Serif TC', serif; font-size: 19px; color: #7C5A38; font-weight: 700; }
+  .currency-pop .rate { font-size: 10.5px; color: #B7A98F; margin-top: 6px; }
+
+  /* ===== 身分 Modal ===== */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(35,26,16,0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 40; padding: 24px; }
+  .modal-box { width: 100%; max-width: 340px; background: #FBF6EE; border-radius: 22px; padding: 26px 24px 24px; box-shadow: 0 20px 50px rgba(60,40,20,0.3); position: relative; animation: modalPop 0.3s cubic-bezier(0.34,1.56,0.64,1) both; }
+  .modal-close { position: absolute; top: 16px; right: 16px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .modal-close .x { width: 14px; height: 14px; position: relative; }
+  .modal-close .x::before, .modal-close .x::after { content: ''; position: absolute; width: 100%; height: 2px; background: #B7A98F; top: 6px; }
+  .modal-close .x::before { transform: rotate(45deg); }
+  .modal-close .x::after { transform: rotate(-45deg); }
+  .modal-title { font-family: 'Noto Serif TC', serif; font-size: 19px; font-weight: 600; color: #3E3128; margin-bottom: 6px; }
+  .modal-sub { font-size: 12.5px; color: #9C8A72; line-height: 1.6; margin-bottom: 20px; }
+  .avatar-preview-wrap { display: flex; justify-content: center; margin-bottom: 18px; }
+  .avatar-lg { width: 72px; height: 72px; }
+  .avatar-lg .avatar-initial { font-size: 24px; }
+  .modal-name { background: #FFFDF9; padding: 11px 14px; font-size: 14.5px; margin-bottom: 16px; text-align: center; }
+  .modal-label { font-size: 12px; color: #9C8A72; margin-bottom: 8px; text-align: center; }
+  .swatches { display: flex; justify-content: center; gap: 10px; margin-bottom: 16px; }
+  .swatch { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.15); transition: box-shadow 0.2s ease; }
+  .swatch.on { box-shadow: 0 0 0 3px #FBF6EE, 0 0 0 5px #B08E63; }
+  .photo-links { display: flex; justify-content: center; gap: 14px; margin-bottom: 18px; }
+  .photo-link { font-size: 12.5px; color: #8B6F4E; text-decoration: underline; cursor: pointer; }
+  .photo-link.remove { color: #B08E63; }
+  .modal-submit { margin-top: 4px; transition: background 0.3s ease; }
+</style>
+</head>
+<body>
+<div class="page-bg">
+  <div class="app-shell">
+
+    <header class="app-header">
+      <div>
+        <div class="trip-title">東京・箱根・京都・大阪</div>
+        <div class="trip-dates">2026.09.02 — 09.06</div>
+        <div class="sync-row">
+          <div class="sync-dot" id="sync-dot"></div>
+          <div class="sync-label" id="sync-label"></div>
+        </div>
+      </div>
+      <div class="profile-mini press94" data-act="profile-open">
+        <div class="avatar" id="header-avatar"></div>
+        <div class="profile-name" id="header-name"></div>
+      </div>
+    </header>
+
+    <main class="page-content" id="page"></main>
+
+    <nav class="tabbar" id="tabbar"></nav>
+
+    <div class="fab press90" data-act="fab-toggle"><span>¥→$</span></div>
+    <div id="currency-root"></div>
+    <div id="modal-root"></div>
+
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ============================================================
+ * 設定：貼上 Google Apps Script 部署後的 Web App 網址即可啟用雲端同步
+ * 留空則維持「僅本機儲存」示範模式（localStorage）
+ * ============================================================ */
+const CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbxTWmuqNXRBtaZPq0Pl5M0etvLy29W58XsaYeLruL1hpxu4UP9fRY6khuRjvt31y1Pm/exec' };
+const RATE = 0.2; // 1 JPY = 0.2 TWD（固定匯率）
+
+const TAG_STYLES = {
+  '住宿': { bg: '#EFDCD3', fg: '#9C5F49' },
+  '美食': { bg: '#F3E3C0', fg: '#A97A2E' },
+  '景點': { bg: '#DCE3D3', fg: '#5F7A5C' },
+  '交通': { bg: '#DCE1E8', fg: '#55697D' }
+};
+
+const PALETTE = ['#C9A897', '#B7C4B0', '#A9B8C7', '#D9BFAE', '#8E9B90', '#C6ACA0'];
+
+const DEFAULT_MEMBERS = ['小美', '阿凱', 'Ted'];
+const DEFAULT_PUBLIC_FUND = { jpy: 50000, twd: 3000 };
+
+const DEFAULT_FLIGHTS = [
+  { id: 'out', tag: '去程', airline: '星宇航空', flightNo: 'JX800', fromCode: 'TPE', fromCity: '桃園', fromTerminal: 'T1', toCode: 'KIX', toCity: '關西', toTerminal: 'T1', date: '09/02（三）', depTime: '08:20', arrTime: '11:55', driveUrl: '' },
+  { id: 'ret', tag: '回程', airline: '星宇航空', flightNo: 'JX803', fromCode: 'KIX', fromCity: '關西', fromTerminal: 'T1', toCode: 'TPE', toCity: '桃園', toTerminal: 'T1', date: '09/06（日）', depTime: '19:40', arrTime: '22:15', driveUrl: '' }
+];
+
+const DEFAULT_HOTELS = [
+  { id: 'h1', name: '新宿格拉斯麗酒店', checkIn: '09/02（三）15:00', checkOut: '09/04（五）10:00', address: '東京都新宿區歌舞伎町1丁目19-1', phone: '03-1234-5678', confirmation: 'GB-88213' },
+  { id: 'h2', name: '箱根湯本溫泉旅館', checkIn: '09/04（五）15:00', checkOut: '09/05（六）10:00', address: '神奈川縣足柄下郡箱根町湯本', phone: '0460-85-1234', confirmation: 'HK-3391' },
+  { id: 'h3', name: '京都花園飯店', checkIn: '09/05（六）15:00', checkOut: '09/06（日）11:00', address: '京都府京都市下京區東鹽小路町', phone: '075-123-4567', confirmation: 'KY-7742' }
+];
+
+const DEFAULT_EXPENSES = [
+  { id: 'seed1', payer: '小美', forWhom: ['小美', '阿凱', 'Ted'], amountJPY: 9000, currency: 'JPY', rawAmount: 9000, item: '晴空塔門票＋午餐分攤', addedBy: '小美', ts: Date.now() - 300000 },
+  { id: 'seed2', payer: '阿凱', forWhom: ['小美', '阿凱', 'Ted'], amountJPY: 6000, currency: 'JPY', rawAmount: 6000, item: '箱根海賊船門票', addedBy: '阿凱', ts: Date.now() - 200000 },
+  { id: 'seed3', payer: 'Ted', forWhom: ['小美', '阿凱'], amountJPY: 3000, currency: 'JPY', rawAmount: 3000, item: '計程車費', addedBy: 'Ted', ts: Date.now() - 100000 }
+];
+
+function buildDefaultDays() {
+  const themes = ['抵達東京', '淺草・晴空塔', '箱根一日遊', '移動京都', '大阪返程'];
+  const raw = [
+    [
+      { type: '交通', name: '成田機場 → 新宿飯店（Narita Express）', ticket: 0, address: '千葉県成田市 成田國際機場' },
+      { type: '住宿', name: '新宿格拉斯麗酒店 Check-in', ticket: 0, address: '東京都新宿區歌舞伎町1丁目19-1' },
+      { type: '美食', name: '思い出橫丁 晚餐', ticket: 0, address: '東京都新宿區西新宿1丁目2' }
+    ],
+    [
+      { type: '景點', name: '淺草寺・雷門', ticket: 0, address: '東京都台東區淺草2丁目3-1' },
+      { type: '景點', name: '東京晴空塔 展望台', ticket: 2500, address: '東京都墨田區押上1丁目1-2' },
+      { type: '美食', name: '晴空塔商店街 午餐', ticket: 0, address: '東京都墨田區押上1丁目1-2' },
+      { type: '景點', name: '澀谷SKY 展望台', ticket: 2200, address: '東京都澀谷區澀谷2丁目24-12' }
+    ],
+    [
+      { type: '交通', name: '新宿 → 箱根湯本（浪漫特快）', ticket: 2470, address: '神奈川縣足柄下郡箱根町湯本' },
+      { type: '景點', name: '箱根海賊觀光船', ticket: 1200, address: '神奈川縣足柄下郡箱根町元箱根' },
+      { type: '景點', name: '大涌谷・黑玉子', ticket: 0, address: '神奈川縣足柄下郡箱根町仙石原' },
+      { type: '住宿', name: '箱根湯本溫泉旅館', ticket: 0, address: '神奈川縣足柄下郡箱根町湯本' }
+    ],
+    [
+      { type: '交通', name: '小田原 → 京都（新幹線）', ticket: 0, address: '京都府京都市下京區東鹽小路町' },
+      { type: '景點', name: '伏見稻荷大社', ticket: 0, address: '京都府京都市伏見區深草藪之內町68' },
+      { type: '景點', name: '清水寺', ticket: 400, address: '京都府京都市東山區清水1丁目294' },
+      { type: '美食', name: '祇園 晚餐', ticket: 0, address: '京都府京都市東山區祇園町' }
+    ],
+    [
+      { type: '景點', name: '大阪城公園・天守閣', ticket: 600, address: '大阪府大阪市中央區大阪城1-1' },
+      { type: '美食', name: '道頓堀 午餐', ticket: 0, address: '大阪府大阪市中央區道頓堀' },
+      { type: '交通', name: '難波 → 關西國際機場', ticket: 0, address: '大阪府泉佐野市泉州空港北1' }
+    ]
+  ];
+  return raw.map((spots, i) => {
+    const date = new Date(2026, 8, 2 + i);
+    return {
+      id: 'd' + i,
+      label: 'Day ' + (i + 1),
+      dateLabel: (date.getMonth() + 1) + '/' + date.getDate(),
+      weekday: date.toLocaleDateString('zh-TW', { weekday: 'short' }),
+      theme: themes[i],
+      spots: spots.map((s, j) => ({
+        id: 'd' + i + 's' + j,
+        typeLabel: s.type,
+        name: s.name,
+        ticket: s.ticket,
+        address: s.address,
+        note: '',
+        editedBy: ''
+      }))
+    };
+  });
+}
+
+/* ==================== 工具 ==================== */
+
+function esc(str) {
+  return String(str == null ? '' : str).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function buildMapHref(query) {
+  const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent || '');
+  const q = encodeURIComponent(query);
+  return isApple
+    ? ('https://maps.apple.com/?q=' + q)
+    : ('https://www.google.com/maps/search/?api=1&query=' + q);
+}
+
+function tagHTML(type) {
+  const t = TAG_STYLES[type] || TAG_STYLES['景點'];
+  return '<span class="tag" style="background:' + t.bg + ';color:' + t.fg + ';">' + esc(type) + '</span>';
+}
+
+function mapSquareHTML(address) {
+  return '<a class="map-square press96" href="' + esc(buildMapHref(address)) + '" target="_blank" rel="noopener">' +
+    '<div class="pin-dot"></div><div class="pin-stem"></div></a>';
+}
+
+/* ==================== App ==================== */
+
+const App = {
+  saveTimers: {},
+  state: null,
+
+  init() {
+    let savedUser = null, savedFields = {}, savedSettings = {}, savedLedger = null;
+    try { savedUser = JSON.parse(localStorage.getItem('tripUser_v1') || 'null'); } catch (e) {}
+    try { savedFields = JSON.parse(localStorage.getItem('tripItinerary_v1') || '{}'); } catch (e) {}
+    try { savedSettings = JSON.parse(localStorage.getItem('tripSettings_v1') || '{}'); } catch (e) {}
+    try { savedLedger = JSON.parse(localStorage.getItem('tripLedger_v1') || 'null'); } catch (e) {}
+
+    const days = buildDefaultDays().map(d => ({
+      ...d,
+      spots: d.spots.map(s => (savedFields[s.id] ? { ...s, ...savedFields[s.id] } : s))
+    }));
+
+    this.state = {
+      activeTab: 'home',
+      currentDay: 0,
+      expandedSpot: null,
+      days: days,
+
+      userName: savedUser ? savedUser.name : '',
+      userColor: savedUser ? savedUser.color : PALETTE[0],
+      userPhoto: savedUser ? savedUser.photo : null,
+      showOnboarding: !savedUser,
+      showProfileEdit: false,
+      nameDraft: '',
+      colorDraft: PALETTE[0],
+      photoDraft: null,
+
+      showCurrency: false,
+      jpyValue: '',
+
+      members: (savedSettings.members && savedSettings.members.length) ? savedSettings.members : DEFAULT_MEMBERS.slice(),
+      newMemberDraft: '',
+      publicFund: savedSettings.publicFund || { ...DEFAULT_PUBLIC_FUND },
+
+      flights: DEFAULT_FLIGHTS,
+      hotels: DEFAULT_HOTELS,
+
+      expenses: savedLedger || DEFAULT_EXPENSES.slice(),
+      formPayer: '',
+      formSplitAll: true,
+      formBeneficiaries: [],
+      formAmount: '',
+      formCurrency: 'JPY',
+      formItem: '',
+
+      syncState: CONFIG.API_URL ? 'idle' : 'local'
+    };
+
+    this.bindEvents();
+    this.renderAll();
+    if (CONFIG.API_URL) this.loadFromSheet();
+  },
+
+  /* ---------- 雲端同步 ---------- */
+
+  async loadFromSheet() {
+    try {
+      const res = await fetch(CONFIG.API_URL);
+      const remote = await res.json();
+      const s = this.state;
+      if (remote.itinerary) {
+        s.days = s.days.map(d => ({
+          ...d,
+          spots: d.spots.map(sp => (remote.itinerary[sp.id] ? { ...sp, ...remote.itinerary[sp.id] } : sp))
+        }));
+      }
+      if (remote.settings) {
+        if (remote.settings.members) s.members = remote.settings.members;
+        if (remote.settings.publicFund) s.publicFund = remote.settings.publicFund;
+        if (remote.settings.flights) s.flights = remote.settings.flights;
+        if (remote.settings.hotels) s.hotels = remote.settings.hotels;
+      }
+      if (remote.ledger) s.expenses = remote.ledger.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      s.syncState = 'saved';
+      this.renderAll();
+    } catch (e) {
+      this.setSync('error');
+    }
+  },
+
+  postToSheet(payload) {
+    if (!CONFIG.API_URL) { this.setSync('local'); return; }
+    fetch(CONFIG.API_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ ...payload, user: this.state.userName, ts: Date.now() })
+    }).then(() => this.setSync('saved')).catch(() => this.setSync('error'));
+  },
+
+  setSync(name) {
+    this.state.syncState = name;
+    const labels = { idle: '已同步', saving: '儲存中…', saved: '已同步至 Google 試算表', local: '已儲存在此裝置（尚未連接雲端）', error: '同步失敗，稍後將自動重試' };
+    const colors = { idle: '#B7C4B0', saving: '#D9BFAE', saved: '#B7C4B0', local: '#C6ACA0', error: '#C98F7C' };
+    const dot = document.getElementById('sync-dot');
+    const lbl = document.getElementById('sync-label');
+    dot.style.background = colors[name] || colors.idle;
+    dot.classList.toggle('saving', name === 'saving');
+    lbl.textContent = labels[name] || labels.idle;
+  },
+
+  /* ---------- 行程欄位（門票／備註） ---------- */
+
+  findSpot(spotId) {
+    for (const d of this.state.days) {
+      const sp = d.spots.find(s => s.id === spotId);
+      if (sp) return sp;
+    }
+    return null;
+  },
+
+  updateSpotField(spotId, field, value) {
+    const spot = this.findSpot(spotId);
+    if (!spot) return;
+    spot[field] = value;
+    if (field === 'note') {
+      spot.editedBy = this.state.userName || '旅伴';
+      const el = document.querySelector('[data-edited="' + spotId + '"]');
+      if (el) {
+        el.style.display = '';
+        el.querySelector('span').textContent = spot.editedBy;
+      }
+    }
+    if (field === 'ticket') {
+      const day = this.state.days[this.state.currentDay];
+      const total = day.spots.reduce((sum, sp) => sum + (Number(sp.ticket) || 0), 0);
+      const el = document.getElementById('day-total');
+      if (el) el.textContent = '¥ ' + total.toLocaleString();
+    }
+    this.setSync('saving');
+    clearTimeout(this.saveTimers[spotId + field]);
+    this.saveTimers[spotId + field] = setTimeout(() => this.persistItinerary(spotId, field, value), 500);
+  },
+
+  persistItinerary(spotId, field, value) {
+    let raw = {};
+    try { raw = JSON.parse(localStorage.getItem('tripItinerary_v1') || '{}'); } catch (e) {}
+    raw[spotId] = raw[spotId] || {};
+    raw[spotId][field] = value;
+    if (field === 'note') raw[spotId].editedBy = this.state.userName || '旅伴';
+    localStorage.setItem('tripItinerary_v1', JSON.stringify(raw));
+    this.postToSheet({ sheet: 'itinerary', spotId, field, value });
+  },
+
+  /* ---------- 設定（旅伴／公積金） ---------- */
+
+  saveSettingsLocal() {
+    localStorage.setItem('tripSettings_v1', JSON.stringify({ members: this.state.members, publicFund: this.state.publicFund }));
+  },
+
+  persistSettingsKey(key, value) {
+    this.postToSheet({ sheet: 'settings', key, value });
+  },
+
+  addMember() {
+    const name = (this.state.newMemberDraft || '').trim();
+    if (!name || this.state.members.includes(name)) return;
+    this.state.members.push(name);
+    this.state.newMemberDraft = '';
+    this.saveSettingsLocal();
+    this.setSync('saving');
+    this.persistSettingsKey('members', this.state.members);
+    this.renderPage();
+  },
+
+  removeMember(name) {
+    this.state.members = this.state.members.filter(m => m !== name);
+    this.saveSettingsLocal();
+    this.setSync('saving');
+    this.persistSettingsKey('members', this.state.members);
+    this.renderPage();
+  },
+
+  updatePublicFund(field, value) {
+    this.state.publicFund = { ...this.state.publicFund, [field]: value };
+    this.setSync('saving');
+    clearTimeout(this.saveTimers['publicFund']);
+    this.saveTimers['publicFund'] = setTimeout(() => {
+      this.saveSettingsLocal();
+      this.persistSettingsKey('publicFund', this.state.publicFund);
+    }, 500);
+  },
+
+  /* ---------- 記帳與分帳 ---------- */
+
+  addExpense() {
+    const s = this.state;
+    const benef = s.formSplitAll ? s.members.slice() : s.formBeneficiaries.slice();
+    const amountNum = Number(s.formAmount) || 0;
+    if (!s.formPayer || !s.formItem.trim() || amountNum <= 0 || !benef.length) return;
+
+    const entry = {
+      id: 'e' + Date.now(), payer: s.formPayer, forWhom: benef,
+      amountJPY: s.formCurrency === 'JPY' ? amountNum : amountNum / RATE,
+      currency: s.formCurrency, rawAmount: amountNum,
+      item: s.formItem.trim(), addedBy: s.userName || '旅伴', ts: Date.now()
+    };
+    s.expenses = [entry, ...s.expenses];
+    s.formAmount = '';
+    s.formItem = '';
+    this.persistLedger('add', { entry });
+    this.renderPage();
+  },
+
+  removeExpense(id) {
+    this.state.expenses = this.state.expenses.filter(e => e.id !== id);
+    this.persistLedger('remove', { id });
+    this.renderPage();
+  },
+
+  persistLedger(action, payload) {
+    localStorage.setItem('tripLedger_v1', JSON.stringify(this.state.expenses));
+    this.setSync('saving');
+    this.postToSheet({ sheet: 'ledger', action, entry: payload.entry || payload });
+  },
+
+  computeSettlement() {
+    const members = this.state.members;
+    const net = {};
+    members.forEach(m => { net[m] = 0; });
+    this.state.expenses.forEach(e => {
+      const benef = (e.forWhom && e.forWhom.length) ? e.forWhom : members;
+      if (!benef.length) return;
+      const share = e.amountJPY / benef.length;
+      if (net[e.payer] === undefined) net[e.payer] = 0;
+      net[e.payer] += e.amountJPY;
+      benef.forEach(b => { net[b] = (net[b] || 0) - share; });
+    });
+
+    const creditors = [], debtors = [];
+    Object.keys(net).forEach(p => {
+      const v = Math.round(net[p]);
+      if (v > 1) creditors.push({ name: p, amt: v });
+      else if (v < -1) debtors.push({ name: p, amt: -v });
+    });
+    creditors.sort((a, b) => b.amt - a.amt);
+    debtors.sort((a, b) => b.amt - a.amt);
+
+    const tx = [];
+    let i = 0, j = 0;
+    while (i < debtors.length && j < creditors.length) {
+      const pay = Math.min(debtors[i].amt, creditors[j].amt);
+      if (pay > 0.5) tx.push({ from: debtors[i].name, to: creditors[j].name, amount: Math.round(pay) });
+      debtors[i].amt -= pay; creditors[j].amt -= pay;
+      if (debtors[i].amt <= 0.5) i++;
+      if (creditors[j].amt <= 0.5) j++;
+    }
+    return { net, tx };
+  },
+
+  /* ---------- 使用者身分 ---------- */
+
+  openProfileEdit() {
+    const s = this.state;
+    s.showProfileEdit = true;
+    s.nameDraft = s.userName;
+    s.colorDraft = s.userColor;
+    s.photoDraft = s.userPhoto;
+    this.renderModal();
+  },
+
+  closeProfileEdit() {
+    this.state.showProfileEdit = false;
+    this.renderModal();
+  },
+
+  submitProfile() {
+    const s = this.state;
+    const name = (s.nameDraft || '').trim();
+    if (!name) return;
+    const identity = { name, color: s.colorDraft, photo: s.photoDraft };
+    localStorage.setItem('tripUser_v1', JSON.stringify(identity));
+    s.userName = identity.name;
+    s.userColor = identity.color;
+    s.userPhoto = identity.photo;
+    s.showOnboarding = false;
+    s.showProfileEdit = false;
+    if (!s.members.includes(name)) {
+      s.members.push(name);
+      this.persistSettingsKey('members', s.members);
+    }
+    this.saveSettingsLocal();
+    this.renderAll();
+  },
+
+  onPhotoUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.state.photoDraft = reader.result;
+      this.renderModal();
+    };
+    reader.readAsDataURL(file);
+  },
+
+  /* ---------- 天數切換 ---------- */
+
+  selectDay(i) {
+    const s = this.state;
+    if (i === s.currentDay) return;
+    const dir = i > s.currentDay ? 'right' : 'left';
+    s.currentDay = i;
+    s.expandedSpot = null;
+    this.renderPage();
+
+    const wrap = document.getElementById('day-content');
+    if (!wrap) return;
+    wrap.style.transition = 'none';
+    wrap.style.opacity = '0';
+    wrap.style.transform = 'translateX(' + (dir === 'right' ? '28px' : '-28px') + ')';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      wrap.style.transition = 'opacity 0.35s ease, transform 0.35s cubic-bezier(0.4,0,0.2,1)';
+      wrap.style.opacity = '1';
+      wrap.style.transform = 'translateX(0)';
+    }));
+  },
+
+  toggleSpot(id) {
+    const s = this.state;
+    const prev = s.expandedSpot;
+    if (prev && prev !== id) {
+      const prevCard = document.querySelector('.spot-card[data-spot="' + prev + '"]');
+      if (prevCard) prevCard.classList.remove('open');
+    }
+    if (prev === id) {
+      s.expandedSpot = null;
+      const card = document.querySelector('.spot-card[data-spot="' + id + '"]');
+      if (card) card.classList.remove('open');
+    } else {
+      s.expandedSpot = id;
+      const card = document.querySelector('.spot-card[data-spot="' + id + '"]');
+      if (card) card.classList.add('open');
+    }
+  },
+
+  /* ==================== Render ==================== */
+
+  renderAll() {
+    this.renderHeader();
+    this.renderTabs();
+    this.renderPage();
+    this.renderCurrency();
+    this.renderModal();
+    this.setSync(this.state.syncState);
+  },
+
+  renderHeader() {
+    const s = this.state;
+    const av = document.getElementById('header-avatar');
+    av.style.background = s.userColor;
+    av.style.backgroundImage = s.userPhoto ? 'url(' + s.userPhoto + ')' : 'none';
+    av.style.backgroundSize = 'cover';
+    av.style.backgroundPosition = 'center';
+    av.innerHTML = s.userPhoto ? '' : '<div class="avatar-initial">' + esc(s.userName ? s.userName.charAt(0) : '?') + '</div>';
+    document.getElementById('header-name').textContent = s.userName || '';
+  },
+
+  renderTabs() {
+    const s = this.state;
+    const defs = [{ key: 'home', label: '首頁' }, { key: 'itinerary', label: '行程' }, { key: 'settings', label: '設定' }];
+    document.getElementById('tabbar').innerHTML = defs.map(t =>
+      '<div class="tab press94 ' + (s.activeTab === t.key ? 'active' : '') + '" data-act="tab" data-arg="' + t.key + '">' +
+      '<div class="lbl">' + t.label + '</div></div>'
+    ).join('');
+  },
+
+  renderPage() {
+    const s = this.state;
+    const page = document.getElementById('page');
+    if (s.activeTab === 'home') page.innerHTML = this.homeHTML();
+    else if (s.activeTab === 'itinerary') page.innerHTML = this.itineraryHTML();
+    else page.innerHTML = this.settingsHTML();
+  },
+
+  /* ---------- 首頁 ---------- */
+
+  homeHTML() {
+    const s = this.state;
+
+    const flights = s.flights.map(f => {
+      const isOut = f.tag === '去程';
+      const tagStyle = 'background:' + (isOut ? '#DCE3D3' : '#EFDCD3') + ';color:' + (isOut ? '#5F7A5C' : '#9C5F49') + ';';
+      return '<div class="card">' +
+        '<div class="flight-top">' +
+          '<div class="flight-top-left"><span class="tag" style="' + tagStyle + '">' + esc(f.tag) + '</span>' +
+          '<span class="flight-date">' + esc(f.date) + '</span></div>' +
+          '<div class="flight-no">' + esc(f.airline) + ' ' + esc(f.flightNo) + '</div>' +
+        '</div>' +
+        '<div class="flight-route">' +
+          '<div><div class="flight-code">' + esc(f.fromCode) + '</div><div class="flight-city">' + esc(f.fromCity) + ' · ' + esc(f.fromTerminal) + '</div></div>' +
+          '<div class="flight-line"><div class="line"></div><div class="arrow"></div></div>' +
+          '<div style="text-align:right;"><div class="flight-code">' + esc(f.toCode) + '</div><div class="flight-city">' + esc(f.toCity) + ' · ' + esc(f.toTerminal) + '</div></div>' +
+        '</div>' +
+        '<div class="perf"><div class="perf-line"></div><div class="perf-hole left"></div><div class="perf-hole right"></div></div>' +
+        '<div class="flight-bottom">' +
+          '<div class="flight-times">起飛 <b>' + esc(f.depTime) + '</b> ・抵達 <b>' + esc(f.arrTime) + '</b></div>' +
+          '<a class="ticket-btn press95' + (f.driveUrl ? '' : ' disabled') + '" href="' + esc(f.driveUrl || '#') + '" target="_blank" rel="noopener">電子機票</a>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    const hotels = s.hotels.map(h =>
+      '<div class="card hotel-card">' +
+        '<div class="hotel-name">' + esc(h.name) + '</div>' +
+        '<div class="hotel-io">' +
+          '<div><div class="hotel-io-label">入住</div><div class="hotel-io-val">' + esc(h.checkIn) + '</div></div>' +
+          '<div><div class="hotel-io-label">退房</div><div class="hotel-io-val">' + esc(h.checkOut) + '</div></div>' +
+        '</div>' +
+        '<div class="map-row">' + mapSquareHTML(h.address) +
+          '<div class="map-info"><div class="hotel-addr">' + esc(h.address) + '</div><div class="hotel-phone">' + esc(h.phone) + '</div></div>' +
+        '</div>' +
+        '<div class="hotel-conf"><div class="hotel-conf-label">確認碼</div><div class="conf-code">' + esc(h.confirmation) + '</div></div>' +
+      '</div>'
+    ).join('');
+
+    const payerOptions = '<option value="">請選擇</option>' + s.members.map(m =>
+      '<option value="' + esc(m) + '"' + (m === s.formPayer ? ' selected' : '') + '>' + esc(m) + '</option>'
+    ).join('');
+
+    const benefChips = s.formSplitAll ? '' :
+      '<div class="chips">' + s.members.map(m =>
+        '<div class="benef-chip press95 ' + (s.formBeneficiaries.includes(m) ? 'on' : '') + '" data-act="benef" data-arg="' + esc(m) + '">' + esc(m) + '</div>'
+      ).join('') + '</div>';
+
+    const form =
+      '<div class="card form-card">' +
+        '<div class="form-title">新增一筆帳目</div>' +
+        '<div class="field"><div class="field-label">付款人</div>' +
+          '<select class="input" data-field="form-payer">' + payerOptions + '</select></div>' +
+        '<div class="field">' +
+          '<div class="row-between" style="margin-bottom:8px;"><div class="field-label" style="margin-bottom:0;">為誰付款</div>' +
+            '<div class="split-all press96" data-act="split-all"><div class="checkbox ' + (s.formSplitAll ? 'on' : '') + '"></div><span>全體平分</span></div>' +
+          '</div>' + benefChips +
+        '</div>' +
+        '<div class="amount-row">' +
+          '<div style="flex:1;"><div class="field-label">金額</div>' +
+            '<input class="input" type="number" inputmode="numeric" placeholder="0" value="' + esc(s.formAmount) + '" data-field="form-amount"></div>' +
+          '<div><div class="field-label">幣別</div>' +
+            '<div class="currency-toggle">' +
+              '<div class="cur-opt ' + (s.formCurrency === 'JPY' ? 'on' : '') + '" data-act="cur-jpy">日幣</div>' +
+              '<div class="cur-opt ' + (s.formCurrency === 'TWD' ? 'on' : '') + '" data-act="cur-twd">台幣</div>' +
+            '</div></div>' +
+        '</div>' +
+        '<div class="field" style="margin-bottom:16px;"><div class="field-label">項目名稱</div>' +
+          '<input class="input" type="text" placeholder="例如：回憶橫丁晚餐" value="' + esc(s.formItem) + '" data-field="form-item"></div>' +
+        '<div class="btn-primary press98" data-act="expense-add">送出這筆帳</div>' +
+      '</div>';
+
+    const { net, tx } = this.computeSettlement();
+    const balanceChips = Object.keys(net).map(name => {
+      const v = Math.round(net[name]);
+      const positive = v > 0;
+      const bg = v === 0 ? '#EFE9DB' : positive ? '#DCE3D3' : '#EFDCD3';
+      const fg = v === 0 ? '#9C8A72' : positive ? '#5F7A5C' : '#9C5F49';
+      const sign = v > 0 ? '+' : v < 0 ? '−' : '±';
+      return '<div class="balance-chip" style="background:' + bg + ';color:' + fg + ';">' + esc(name) + ' ' + sign + Math.abs(v).toLocaleString() + '</div>';
+    }).join('');
+
+    const settleRows = tx.length
+      ? tx.map(t =>
+          '<div class="settle-row"><div class="settle-text"><b>' + esc(t.from) + '</b> 需付給 <b>' + esc(t.to) + '</b></div>' +
+          '<div class="settle-amt">¥' + t.amount.toLocaleString() + '</div></div>'
+        ).join('')
+      : '<div class="settle-clear">目前帳務已結清</div>';
+
+    const board =
+      '<div class="board"><div class="board-title">結算看板</div>' +
+      '<div class="balance-chips">' + balanceChips + '</div>' + settleRows + '</div>';
+
+    const expenseRows = s.expenses.slice(0, 8).map(e => {
+      const forWhomLabel = (e.forWhom && e.forWhom.length === s.members.length) ? '全體平分' : (e.forWhom || []).join('、');
+      return '<div class="expense-row">' +
+        '<div><div class="expense-item">' + esc(e.item) + '</div>' +
+        '<div class="expense-meta">' + esc(e.payer) + ' 付款 · ' + esc(forWhomLabel) + '</div></div>' +
+        '<div style="display:flex;align-items:center;gap:12px;">' +
+          '<div class="expense-amt">¥' + Math.round(e.amountJPY).toLocaleString() + '</div>' +
+          '<div class="expense-del press85" data-act="expense-remove" data-arg="' + esc(e.id) + '">×</div>' +
+        '</div></div>';
+    }).join('');
+
+    const recent =
+      '<div style="margin-bottom:8px;"><div class="expense-caption">最近帳目</div>' +
+      (expenseRows || '<div class="expense-empty">尚無帳目紀錄</div>') + '</div>';
+
+    return '<div class="section-title">班機資訊</div>' + flights +
+      '<div class="section-title gap">住宿資訊</div>' + hotels +
+      '<div class="section-title gap">記帳與分帳</div>' + form + board + recent;
+  },
+
+  /* ---------- 行程頁 ---------- */
+
+  itineraryHTML() {
+    const s = this.state;
+    const pills = s.days.map((d, i) =>
+      '<div class="day-pill press94 ' + (i === s.currentDay ? 'active' : '') + '" data-act="day" data-arg="' + i + '">' +
+      '<div class="num">' + String(i + 1).padStart(2, '0') + '</div>' +
+      '<div class="lbl">' + esc(d.dateLabel) + '</div></div>'
+    ).join('');
+    return '<div class="day-pills">' + pills + '</div>' +
+      '<div id="day-content">' + this.dayContentHTML() + '</div>';
+  },
+
+  dayContentHTML() {
+    const s = this.state;
+    const day = s.days[s.currentDay];
+    const total = day.spots.reduce((sum, sp) => sum + (Number(sp.ticket) || 0), 0);
+
+    const spots = day.spots.map(spot => {
+      const open = s.expandedSpot === spot.id;
+      return '<div class="spot-card ' + (open ? 'open' : '') + '" data-spot="' + esc(spot.id) + '">' +
+        '<div class="spot-head press98" data-act="spot-toggle" data-arg="' + esc(spot.id) + '">' +
+          tagHTML(spot.typeLabel) +
+          '<div class="spot-name">' + esc(spot.name) + '</div>' +
+          '<div class="chevron"></div>' +
+        '</div>' +
+        '<div class="spot-panel"><div><div class="spot-panel-inner">' +
+          '<div class="row-between ticket-row"><div class="muted-13">門票費用</div>' +
+            '<div class="ticket-input-wrap"><span>¥</span>' +
+            '<input type="number" inputmode="numeric" placeholder="0" value="' + (spot.ticket ? esc(spot.ticket) : '') + '" data-field="ticket" data-spot="' + esc(spot.id) + '"></div>' +
+          '</div>' +
+          '<div class="map-row">' + mapSquareHTML(spot.address) +
+            '<div class="map-info"><div class="muted-12">地址／導航</div>' +
+            '<div class="addr">' + esc(spot.address) + '</div>' +
+            '<div class="map-hint">點擊方塊開啟地圖 →</div></div>' +
+          '</div>' +
+          '<div class="muted-13" style="margin-bottom:6px;">備註／必買清單</div>' +
+          '<textarea class="input note-input" rows="2" placeholder="輸入備註、必買清單、集合時間提醒..." data-field="note" data-spot="' + esc(spot.id) + '">' + esc(spot.note || '') + '</textarea>' +
+          '<div class="edited-by" data-edited="' + esc(spot.id) + '"' + (spot.editedBy ? '' : ' style="display:none;"') + '>最後編輯：<span>' + esc(spot.editedBy || '') + '</span></div>' +
+        '</div></div></div>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="day-heading"><span class="day-label">' + esc(day.label) + '</span>' +
+      '<span>' + esc(day.dateLabel) + ' ' + esc(day.weekday) + ' · ' + esc(day.theme) + '</span></div>' +
+      '<div class="total-card"><div class="total-label">本日門票總花費</div>' +
+      '<div class="total-amt" id="day-total">¥ ' + total.toLocaleString() + '</div></div>' + spots;
+  },
+
+  /* ---------- 設定頁 ---------- */
+
+  settingsHTML() {
+    const s = this.state;
+    const chips = s.members.map(m =>
+      '<div class="member-chip"><span>' + esc(m) + '</span>' +
+      '<span class="member-x" data-act="member-remove" data-arg="' + esc(m) + '">×</span></div>'
+    ).join('');
+
+    return '<div class="section-title" style="margin-bottom:16px;">全員設定</div>' +
+      '<div class="card settings-card">' +
+        '<div class="settings-title">旅伴名單</div>' +
+        '<div class="settings-sub">管理這趟旅程的參與者，會同步給所有人</div>' +
+        '<div class="chips" style="margin-bottom:14px;">' + chips + '</div>' +
+        '<div class="member-add-row">' +
+          '<input class="input" style="flex:1;" type="text" placeholder="輸入新旅伴名字/代號" value="' + esc(s.newMemberDraft) + '" data-field="new-member">' +
+          '<div class="member-add-btn press95" data-act="member-add">新增</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card settings-card">' +
+        '<div class="settings-title">公共公積金</div>' +
+        '<div class="settings-sub">記錄大家共同分攤的公費現有餘額</div>' +
+        '<div class="fund-row">' +
+          '<div style="flex:1;"><div class="field-label">日幣餘額</div>' +
+            '<div class="fund-input-wrap"><span>¥</span><input type="number" inputmode="numeric" value="' + esc(s.publicFund.jpy) + '" data-field="fund-jpy"></div></div>' +
+          '<div style="flex:1;"><div class="field-label">台幣餘額</div>' +
+            '<div class="fund-input-wrap"><span>NT$</span><input type="number" inputmode="numeric" value="' + esc(s.publicFund.twd) + '" data-field="fund-twd"></div></div>' +
+        '</div>' +
+      '</div>';
+  },
+
+  /* ---------- 匯率小工具 ---------- */
+
+  renderCurrency() {
+    const s = this.state;
+    const root = document.getElementById('currency-root');
+    if (!s.showCurrency) { root.innerHTML = ''; return; }
+    const jpyNum = parseFloat(s.jpyValue) || 0;
+    const twd = jpyNum > 0 ? (jpyNum * RATE).toLocaleString(undefined, { maximumFractionDigits: 1 }) : '0';
+    root.innerHTML =
+      '<div class="currency-overlay" data-act="fab-toggle"></div>' +
+      '<div class="currency-pop">' +
+        '<div class="title">日幣 → 台幣</div>' +
+        '<input type="number" inputmode="numeric" placeholder="輸入日幣金額" value="' + esc(s.jpyValue) + '" data-field="jpy-widget">' +
+        '<div class="result">NT$ <span id="twd-result">' + twd + '</span></div>' +
+        '<div class="rate">匯率：1 JPY = 0.2 TWD</div>' +
+      '</div>';
+  },
+
+  /* ---------- 身分 Modal ---------- */
+
+  renderModal() {
+    const s = this.state;
+    const root = document.getElementById('modal-root');
+    const open = s.showOnboarding || s.showProfileEdit;
+    if (!open) { root.innerHTML = ''; return; }
+
+    const canSubmit = (s.nameDraft || '').trim().length > 0;
+    const initial = (s.nameDraft || s.userName) ? (s.nameDraft || s.userName).charAt(0) : '?';
+    const previewStyle = 'background:' + s.colorDraft + ';' +
+      (s.photoDraft ? 'background-image:url(' + s.photoDraft + ');background-size:cover;background-position:center;' : '');
+
+    const swatches = PALETTE.map(c =>
+      '<div class="swatch press90 ' + (c === s.colorDraft ? 'on' : '') + '" style="background:' + c + ';" data-act="swatch" data-arg="' + c + '"></div>'
+    ).join('');
+
+    root.innerHTML =
+      '<div class="modal-overlay"><div class="modal-box">' +
+        (s.showProfileEdit ? '<div class="modal-close press90" data-act="profile-close"><div class="x"></div></div>' : '') +
+        '<div class="modal-title">' + (s.showOnboarding ? '歡迎旅伴' : '編輯我的資料') + '</div>' +
+        '<div class="modal-sub">輸入名字，讓旅伴知道備註與清單是誰寫的</div>' +
+        '<div class="avatar-preview-wrap"><div class="avatar avatar-lg" style="' + previewStyle + '">' +
+          (s.photoDraft ? '' : '<div class="avatar-initial" id="draft-initial">' + esc(initial) + '</div>') +
+        '</div></div>' +
+        '<input class="input modal-name" type="text" placeholder="你的名字或代號" value="' + esc(s.nameDraft) + '" data-field="name-draft">' +
+        '<div class="modal-label">選個大頭貼顏色</div>' +
+        '<div class="swatches">' + swatches + '</div>' +
+        '<div class="photo-links">' +
+          '<label class="photo-link">上傳照片<input type="file" accept="image/*" data-field="photo-file" style="display:none;"></label>' +
+          (s.photoDraft ? '<div class="photo-link remove" data-act="photo-remove">移除照片</div>' : '') +
+        '</div>' +
+        '<div class="btn-primary press98 modal-submit' + (canSubmit ? '' : ' disabled') + '" id="modal-submit" data-act="profile-submit">' +
+          (s.showOnboarding ? '開始規劃行程！' : '儲存變更') +
+        '</div>' +
+      '</div></div>';
+  },
+
+  /* ==================== 事件 ==================== */
+
+  bindEvents() {
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-act]');
+      if (!el) return;
+      const act = el.dataset.act;
+      const arg = el.dataset.arg;
+      const s = this.state;
+
+      switch (act) {
+        case 'tab':
+          s.activeTab = arg;
+          this.renderTabs();
+          this.renderPage();
+          break;
+        case 'day': this.selectDay(Number(arg)); break;
+        case 'spot-toggle': this.toggleSpot(arg); break;
+
+        case 'split-all':
+          s.formSplitAll = !s.formSplitAll;
+          s.formBeneficiaries = [];
+          this.renderPage();
+          break;
+        case 'benef': {
+          const has = s.formBeneficiaries.includes(arg);
+          s.formBeneficiaries = has ? s.formBeneficiaries.filter(n => n !== arg) : [...s.formBeneficiaries, arg];
+          this.renderPage();
+          break;
+        }
+        case 'cur-jpy': s.formCurrency = 'JPY'; this.renderPage(); break;
+        case 'cur-twd': s.formCurrency = 'TWD'; this.renderPage(); break;
+        case 'expense-add': this.addExpense(); break;
+        case 'expense-remove': this.removeExpense(arg); break;
+
+        case 'member-add': this.addMember(); break;
+        case 'member-remove': this.removeMember(arg); break;
+
+        case 'fab-toggle':
+          s.showCurrency = !s.showCurrency;
+          this.renderCurrency();
+          break;
+
+        case 'profile-open': this.openProfileEdit(); break;
+        case 'profile-close': this.closeProfileEdit(); break;
+        case 'profile-submit': this.submitProfile(); break;
+        case 'swatch':
+          s.colorDraft = arg;
+          this.renderModal();
+          break;
+        case 'photo-remove':
+          s.photoDraft = null;
+          this.renderModal();
+          break;
+      }
+    });
+
+    document.addEventListener('input', e => {
+      const field = e.target.dataset.field;
+      if (!field) return;
+      const s = this.state;
+      const v = e.target.value;
+
+      switch (field) {
+        case 'ticket': this.updateSpotField(e.target.dataset.spot, 'ticket', Number(v) || 0); break;
+        case 'note': this.updateSpotField(e.target.dataset.spot, 'note', v); break;
+
+        case 'form-payer': s.formPayer = v; break;
+        case 'form-amount': s.formAmount = v; break;
+        case 'form-item': s.formItem = v; break;
+        case 'new-member': s.newMemberDraft = v; break;
+
+        case 'fund-jpy': this.updatePublicFund('jpy', Number(v) || 0); break;
+        case 'fund-twd': this.updatePublicFund('twd', Number(v) || 0); break;
+
+        case 'jpy-widget': {
+          s.jpyValue = v;
+          const n = parseFloat(v) || 0;
+          const el = document.getElementById('twd-result');
+          if (el) el.textContent = n > 0 ? (n * RATE).toLocaleString(undefined, { maximumFractionDigits: 1 }) : '0';
+          break;
+        }
+
+        case 'name-draft': {
+          s.nameDraft = v;
+          const initEl = document.getElementById('draft-initial');
+          if (initEl) initEl.textContent = (v || s.userName) ? (v || s.userName).charAt(0) : '?';
+          const btn = document.getElementById('modal-submit');
+          if (btn) btn.classList.toggle('disabled', !v.trim());
+          break;
+        }
+      }
+    });
+
+    document.addEventListener('change', e => {
+      const field = e.target.dataset.field;
+      if (field === 'form-payer') this.state.formPayer = e.target.value;
+      if (field === 'photo-file') this.onPhotoUpload(e);
+    });
+  }
+};
+
+window.addEventListener('DOMContentLoaded', () => App.init());
+</script>
+</body>
+</html>
