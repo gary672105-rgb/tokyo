@@ -344,7 +344,7 @@ const DEFAULT_EXPENSES = [
 ];
 
 function buildDefaultDays() {
-  const themes = ['抵達東京', '淺草・晴空塔', '箱根一日遊', '移動京都', '大阪返程'];
+  const themes = ['抵達,東京Day1', '東京Day2', '東京Day3', '東京Day4', '東京Day5,返程'];
   const raw = [
     [
       { type: '交通', name: '成田機場 → 新宿飯店（Narita Express）', ticket: 0, address: '千葉県成田市 成田國際機場' },
@@ -882,7 +882,7 @@ const App = {
     const name = (s.nameDraft || '').trim();
     if (!name) return;
     const identity = { name, color: s.colorDraft, photo: s.photoDraft };
-    localStorage.setItem('tripUser_v1', JSON.stringify(identity));
+    try { localStorage.setItem('tripUser_v1', JSON.stringify(identity)); } catch (err) { /* 儲存空間不足也不擋住流程 */ }
     s.userName = identity.name;
     s.userColor = identity.color;
     s.userPhoto = identity.photo;
@@ -901,8 +901,22 @@ const App = {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      this.state.photoDraft = reader.result;
-      this.renderModal();
+      const img = new Image();
+      img.onload = () => {
+        // 縮圖至最大 240x240 再輸出為 JPEG，避免手機原圖（常見 2-8MB）
+        // 直接塞進 localStorage 造成容量超出而卡住 Modal。
+        const SIZE = 240;
+        const canvas = document.createElement('canvas');
+        canvas.width = SIZE;
+        canvas.height = SIZE;
+        const ctx = canvas.getContext('2d');
+        const scale = Math.max(SIZE / img.width, SIZE / img.height);
+        const w = img.width * scale, h = img.height * scale;
+        ctx.drawImage(img, (SIZE - w) / 2, (SIZE - h) / 2, w, h);
+        this.state.photoDraft = canvas.toDataURL('image/jpeg', 0.85);
+        this.renderModal();
+      };
+      img.src = reader.result;
     };
     reader.readAsDataURL(file);
   },
