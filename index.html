@@ -3,27 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>崴孟東京幸福旅遊</title>
+<title>東京崴孟幸福旅遊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; background: #EDE6D9; }
+  html, body { margin: 0; padding: 0; background: #EDE6D9; height: 100%; overflow: hidden; }
   ::-webkit-scrollbar { display: none; }
   input, textarea, select { font-family: 'Noto Sans TC', sans-serif; }
 
   @keyframes modalPop { from { transform: scale(0.94) translateY(10px); } to { transform: scale(1) translateY(0); } }
   @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-  .page-bg { min-height: 100vh; min-height: 100dvh; background: #EDE6D9; display: flex; justify-content: center; font-family: 'Noto Sans TC', sans-serif; }
-  .app-shell { width: 100%; max-width: 480px; min-height: 100vh; min-height: 100dvh; background: #FBF6EE; position: relative; display: flex; flex-direction: column; box-shadow: 0 0 60px rgba(60,40,20,0.10); }
+  .page-bg { height: 100vh; height: 100dvh; background: #EDE6D9; display: flex; justify-content: center; font-family: 'Noto Sans TC', sans-serif; overflow: hidden; }
+  .app-shell { width: 100%; max-width: 480px; height: 100vh; height: 100dvh; background: #FBF6EE; position: relative; display: flex; flex-direction: column; box-shadow: 0 0 60px rgba(60,40,20,0.10); overflow: hidden; }
 
   /* ===== 點擊回饋 ===== */
   .press98:active { transform: scale(0.98); }
+  .press97:active { transform: scale(0.97); }
   .press96:active { transform: scale(0.96); }
   .press95:active { transform: scale(0.95); }
   .press94:active { transform: scale(0.94); }
+  .press92:active { transform: scale(0.92); }
   .press90:active { transform: scale(0.90); }
   .press85:active { transform: scale(0.85); }
 
@@ -52,10 +54,14 @@
   .tag { font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; flex-shrink: 0; letter-spacing: 0.5px; }
 
   .input { width: 100%; border: 1px solid #EFE5D2; background: #FBF7EF; border-radius: 12px; padding: 10px 12px; font-size: 14px; color: #3E3128; outline: none; }
+  .input-sm { padding: 9px 12px; font-size: 13.5px; background: #FFFDF9; }
   .field { margin-bottom: 12px; }
   .field-label { font-size: 12px; color: #9C8A72; margin-bottom: 6px; }
+  .field-label-sm { font-size: 11.5px; color: #9C8A72; margin-bottom: 4px; }
   .btn-primary { text-align: center; padding: 13px; border-radius: 14px; background: #8B6F4E; color: #FBF6EE; font-size: 14.5px; font-weight: 600; cursor: pointer; }
   .btn-primary.disabled { background: #D9CFBC; pointer-events: none; cursor: default; }
+  .btn-ghost { text-align: center; padding: 12px; border-radius: 12px; background: #F0E7D6; color: #8A7250; font-size: 14px; cursor: pointer; }
+  .btn-solid-sm { text-align: center; padding: 12px; border-radius: 12px; background: #8B6F4E; color: #FBF6EE; font-size: 14px; font-weight: 600; cursor: pointer; }
 
   /* ===== 班機票卡 ===== */
   .flight-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 8px; }
@@ -81,7 +87,10 @@
 
   /* ===== 住宿卡 ===== */
   .hotel-card { padding: 18px; }
-  .hotel-name { font-family: 'Noto Serif TC', serif; font-size: 15.5px; font-weight: 600; color: #3E3128; margin-bottom: 12px; }
+  .hotel-head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .hotel-name { font-family: 'Noto Serif TC', serif; font-size: 15.5px; font-weight: 600; color: #3E3128; }
+  .kebab-btn { display: flex; gap: 3px; padding: 8px; cursor: pointer; }
+  .kebab-btn .dot { width: 4px; height: 4px; border-radius: 50%; background: #C7B79A; }
   .hotel-io { display: flex; gap: 24px; margin-bottom: 14px; }
   .hotel-io-label { font-size: 11px; color: #9C8A72; margin-bottom: 2px; }
   .hotel-io-val { font-size: 13px; color: #5B4C3C; }
@@ -145,17 +154,24 @@
   .total-card { background: linear-gradient(135deg, #F3E8D3, #EDE0C8); border-radius: 18px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(150,120,70,0.10); }
   .total-label { font-size: 13px; color: #8A7250; letter-spacing: 0.5px; }
   .total-amt { font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 700; color: #7C5A38; }
+  .drag-hint { font-size: 11px; color: #C2B49B; margin-bottom: 10px; }
 
-  .spot-card { background: #FFFDF9; border-radius: 18px; margin-bottom: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(120,95,60,0.06); border: 1px solid #F0E7D6; }
-  .spot-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px; cursor: pointer; }
-  .spot-name { flex: 1; font-size: 15px; color: #3E3128; font-weight: 500; }
+  .spot-outer { margin-bottom: 12px; position: relative; z-index: 1; transition: transform 0.25s cubic-bezier(0.4,0,0.2,1); }
+  .spot-outer.dragging { z-index: 50; transition: none; }
+  .spot-inner { background: #FFFDF9; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 10px rgba(120,95,60,0.06); border: 1px solid #F0E7D6; position: relative; transition: box-shadow 0.25s ease; }
+  .spot-outer.dragging .spot-inner { overflow: visible; box-shadow: 0 16px 30px rgba(90,65,35,0.28); }
+  .spot-head-row { display: flex; align-items: center; gap: 10px; padding: 16px 14px; }
+  .drag-handle { display: flex; flex-direction: column; gap: 3px; padding: 8px 4px; cursor: grab; touch-action: none; }
+  .drag-handle .bar { width: 14px; height: 2px; background: #D3C4A8; border-radius: 2px; }
+  .spot-click { flex: 1; display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; }
+  .spot-name { flex: 1; font-size: 15px; color: #3E3128; font-weight: 500; min-width: 0; }
   .chevron { width: 7px; height: 7px; border-right: 2px solid #C7B79A; border-bottom: 2px solid #C7B79A; flex-shrink: 0; transform: rotate(-45deg); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
-  .spot-card.open .chevron { transform: rotate(45deg); }
+  .spot-outer.open .chevron { transform: rotate(45deg); }
   .spot-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.4,0,0.2,1); }
   .spot-panel > div { min-height: 0; overflow: hidden; }
-  .spot-panel-inner { padding: 2px 16px 18px; opacity: 0; transition: opacity 0.15s ease; }
-  .spot-card.open .spot-panel { grid-template-rows: 1fr; }
-  .spot-card.open .spot-panel-inner { opacity: 1; transition: opacity 0.35s ease 0.08s; }
+  .spot-panel-inner { padding: 0 14px 18px; opacity: 0; transition: opacity 0.15s ease; }
+  .spot-outer.open .spot-panel { grid-template-rows: 1fr; }
+  .spot-outer.open .spot-panel-inner { opacity: 1; transition: opacity 0.35s ease 0.08s; }
   .ticket-row { margin-bottom: 14px; }
   .ticket-input-wrap { display: flex; align-items: center; gap: 4px; }
   .ticket-input-wrap span { font-size: 14px; color: #B08E63; }
@@ -163,8 +179,25 @@
   .addr { font-size: 13px; color: #5B4C3C; line-height: 1.5; }
   .map-hint { font-size: 11px; color: #B08E63; margin-top: 6px; }
   .map-info .muted-12 { margin-bottom: 4px; }
-  .note-input { resize: vertical; font-size: 13.5px; line-height: 1.6; }
-  .edited-by { font-size: 10.5px; color: #B7A98F; margin-top: 5px; text-align: right; }
+
+  /* ===== 留言板（多人備註） ===== */
+  .notes-label { font-size: 13px; color: #9C8A72; margin-bottom: 8px; }
+  .note-empty { font-size: 12px; color: #C2B49B; margin-bottom: 10px; }
+  .note-item { margin-bottom: 10px; }
+  .note-bubble-wrap { display: flex; flex-direction: column; align-items: flex-start; }
+  .note-bubble { background: #D9EAD3; color: #3E4A32; font-size: 13.5px; line-height: 1.6; padding: 10px 14px; border-radius: 14px 14px 14px 4px; max-width: 92%; word-break: break-word; box-shadow: 0 1px 4px rgba(120,150,100,0.18); }
+  .note-meta-row { display: flex; align-items: center; gap: 10px; margin-top: 5px; padding-left: 2px; }
+  .note-meta { font-size: 10.5px; color: #B0A187; }
+  .note-action { font-size: 10.5px; cursor: pointer; }
+  .note-action.edit { color: #8B6F4E; }
+  .note-action.delete { color: #C98F7C; }
+  .note-edit-box textarea { width: 100%; resize: vertical; border: 1px solid #E3D2A8; background: #FDF6E6; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; color: #3E3128; outline: none; line-height: 1.6; }
+  .note-edit-actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 6px; }
+  .note-edit-actions .cancel { font-size: 12px; color: #B7A98F; cursor: pointer; }
+  .note-edit-actions .save { font-size: 12px; color: #8B6F4E; font-weight: 600; cursor: pointer; }
+  .note-new-row { display: flex; gap: 8px; align-items: flex-end; margin-top: 6px; }
+  .note-new-row textarea { flex: 1; resize: none; border: 1px solid #EFE5D2; background: #FBF7EF; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; color: #3E3128; outline: none; line-height: 1.5; }
+  .note-submit-btn { padding: 9px 16px; border-radius: 12px; background: #8B6F4E; color: #FBF6EE; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 
   /* ===== 設定頁 ===== */
   .settings-card { padding: 18px; margin-bottom: 16px; }
@@ -199,12 +232,15 @@
   /* ===== 身分 Modal ===== */
   .modal-overlay { position: fixed; inset: 0; background: rgba(35,26,16,0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 40; padding: 24px; }
   .modal-box { width: 100%; max-width: 340px; background: #FBF6EE; border-radius: 22px; padding: 26px 24px 24px; box-shadow: 0 20px 50px rgba(60,40,20,0.3); position: relative; animation: modalPop 0.3s cubic-bezier(0.34,1.56,0.64,1) both; }
+  .modal-box-form { width: 100%; max-width: 340px; background: #FBF6EE; border-radius: 22px; padding: 24px; box-shadow: 0 20px 50px rgba(60,40,20,0.3); animation: modalPop 0.3s cubic-bezier(0.34,1.56,0.64,1) both; }
+  .modal-box-scroll { max-height: 80vh; overflow-y: auto; }
   .modal-close { position: absolute; top: 16px; right: 16px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .modal-close .x { width: 14px; height: 14px; position: relative; }
   .modal-close .x::before, .modal-close .x::after { content: ''; position: absolute; width: 100%; height: 2px; background: #B7A98F; top: 6px; }
   .modal-close .x::before { transform: rotate(45deg); }
   .modal-close .x::after { transform: rotate(-45deg); }
   .modal-title { font-family: 'Noto Serif TC', serif; font-size: 19px; font-weight: 600; color: #3E3128; margin-bottom: 6px; }
+  .modal-title-sm { font-family: 'Noto Serif TC', serif; font-size: 16px; font-weight: 600; color: #3E3128; margin-bottom: 14px; }
   .modal-sub { font-size: 12.5px; color: #9C8A72; line-height: 1.6; margin-bottom: 20px; }
   .avatar-preview-wrap { display: flex; justify-content: center; margin-bottom: 18px; }
   .avatar-lg { width: 72px; height: 72px; }
@@ -218,6 +254,19 @@
   .photo-link { font-size: 12.5px; color: #8B6F4E; text-decoration: underline; cursor: pointer; }
   .photo-link.remove { color: #B08E63; }
   .modal-submit { margin-top: 4px; transition: background 0.3s ease; }
+  .form-row-2 { display: flex; gap: 10px; margin-bottom: 10px; }
+  .form-row-2 > div { flex: 1; }
+  .form-actions-2 { display: flex; gap: 10px; }
+  .form-actions-2 > div { flex: 1; }
+
+  /* ===== Bottom action sheet ===== */
+  .sheet-overlay { position: fixed; inset: 0; background: rgba(35,26,16,0.4); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); z-index: 44; }
+  .sheet-panel-wrap { position: fixed; inset: 0; display: flex; justify-content: center; align-items: flex-end; z-index: 45; pointer-events: none; }
+  .sheet-panel { pointer-events: auto; width: 100%; max-width: 480px; background: #FBF6EE; border-radius: 22px 22px 0 0; padding: 4px 20px calc(20px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 30px rgba(60,40,20,0.18); animation: modalPop 0.2s ease both; }
+  .sheet-title { text-align: center; font-size: 13px; color: #9C8A72; padding: 6px 0 14px; }
+  .sheet-item { padding: 14px 4px; text-align: center; font-size: 15px; color: #3E3128; border-top: 1px solid #F0E7D6; cursor: pointer; }
+  .sheet-item.danger { color: #C77A61; }
+  .sheet-item.cancel { font-size: 14px; color: #B0A187; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -226,7 +275,7 @@
 
     <header class="app-header">
       <div>
-        <div class="trip-title">東京・箱根・京都・大阪</div>
+        <div class="trip-title">東京崴孟幸福旅遊</div>
         <div class="trip-dates">2026.09.02 — 09.06</div>
         <div class="sync-row">
           <div class="sync-dot" id="sync-dot"></div>
@@ -245,6 +294,10 @@
 
     <div class="fab press90" data-act="fab-toggle"><span>¥→$</span></div>
     <div id="currency-root"></div>
+    <div id="action-sheet-root"></div>
+    <div id="rename-root"></div>
+    <div id="hotel-sheet-root"></div>
+    <div id="hotel-edit-root"></div>
     <div id="modal-root"></div>
 
   </div>
@@ -259,6 +312,7 @@
  * ============================================================ */
 const CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbxTWmuqNXRBtaZPq0Pl5M0etvLy29W58XsaYeLruL1hpxu4UP9fRY6khuRjvt31y1Pm/exec' };
 const RATE = 0.2; // 1 JPY = 0.2 TWD（固定匯率）
+const ROW_H_FALLBACK = 78; // 拖曳排序量測不到實際列高時的備用值
 
 const TAG_STYLES = {
   '住宿': { bg: '#EFDCD3', fg: '#9C5F49' },
@@ -335,8 +389,7 @@ function buildDefaultDays() {
         name: s.name,
         ticket: s.ticket,
         address: s.address,
-        note: '',
-        editedBy: ''
+        notes: []
       }))
     };
   });
@@ -368,6 +421,11 @@ function mapSquareHTML(address) {
     '<div class="pin-dot"></div><div class="pin-stem"></div></a>';
 }
 
+function formatNoteTime(ts) {
+  const d = new Date(ts);
+  return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+
 /* ==================== App ==================== */
 
 const App = {
@@ -375,16 +433,27 @@ const App = {
   state: null,
 
   init() {
-    let savedUser = null, savedFields = {}, savedSettings = {}, savedLedger = null;
+    let savedUser = null, savedFields = {}, savedSettings = {}, savedLedger = null, savedOrder = {};
     try { savedUser = JSON.parse(localStorage.getItem('tripUser_v1') || 'null'); } catch (e) {}
     try { savedFields = JSON.parse(localStorage.getItem('tripItinerary_v1') || '{}'); } catch (e) {}
     try { savedSettings = JSON.parse(localStorage.getItem('tripSettings_v1') || '{}'); } catch (e) {}
     try { savedLedger = JSON.parse(localStorage.getItem('tripLedger_v1') || 'null'); } catch (e) {}
+    try { savedOrder = JSON.parse(localStorage.getItem('tripOrder_v1') || '{}'); } catch (e) {}
 
-    const days = buildDefaultDays().map(d => ({
+    let days = buildDefaultDays().map(d => ({
       ...d,
       spots: d.spots.map(s => (savedFields[s.id] ? { ...s, ...savedFields[s.id] } : s))
     }));
+
+    days = days.map(d => {
+      const order = savedOrder[d.id];
+      if (!order) return d;
+      const bySpotId = {};
+      d.spots.forEach(s => { bySpotId[s.id] = s; });
+      const ordered = order.map(id => bySpotId[id]).filter(Boolean);
+      const missing = d.spots.filter(s => !order.includes(s.id));
+      return { ...d, spots: [...ordered, ...missing] };
+    });
 
     this.state = {
       activeTab: 'home',
@@ -408,8 +477,8 @@ const App = {
       newMemberDraft: '',
       publicFund: savedSettings.publicFund || { ...DEFAULT_PUBLIC_FUND },
 
-      flights: DEFAULT_FLIGHTS,
-      hotels: DEFAULT_HOTELS,
+      flights: (savedSettings.flights && savedSettings.flights.length) ? savedSettings.flights : DEFAULT_FLIGHTS,
+      hotels: (savedSettings.hotels && savedSettings.hotels.length) ? savedSettings.hotels : DEFAULT_HOTELS,
 
       expenses: savedLedger || DEFAULT_EXPENSES.slice(),
       formPayer: '',
@@ -418,6 +487,25 @@ const App = {
       formAmount: '',
       formCurrency: 'JPY',
       formItem: '',
+
+      newNoteDrafts: {},
+      editingNoteId: null,
+      editDraftText: '',
+
+      dragSpotId: null,
+      dragOriginIndex: null,
+      dragHoverIndex: null,
+      dragStartY: 0,
+      dragCurrentY: 0,
+      dragRowHeight: ROW_H_FALLBACK,
+
+      actionSheetSpotId: null,
+      renamingSpotId: null,
+      renameDraft: '',
+
+      hotelActionSheetId: null,
+      editingHotelId: null,
+      hotelDraft: {},
 
       syncState: CONFIG.API_URL ? 'idle' : 'local'
     };
@@ -474,7 +562,7 @@ const App = {
     lbl.textContent = labels[name] || labels.idle;
   },
 
-  /* ---------- 行程欄位（門票／備註） ---------- */
+  /* ---------- 行程欄位（門票／改名） ---------- */
 
   findSpot(spotId) {
     for (const d of this.state.days) {
@@ -484,18 +572,14 @@ const App = {
     return null;
   },
 
+  findSpotDay(spotId) {
+    return this.state.days.find(d => d.spots.some(s => s.id === spotId)) || null;
+  },
+
   updateSpotField(spotId, field, value) {
     const spot = this.findSpot(spotId);
     if (!spot) return;
     spot[field] = value;
-    if (field === 'note') {
-      spot.editedBy = this.state.userName || '旅伴';
-      const el = document.querySelector('[data-edited="' + spotId + '"]');
-      if (el) {
-        el.style.display = '';
-        el.querySelector('span').textContent = spot.editedBy;
-      }
-    }
     if (field === 'ticket') {
       const day = this.state.days[this.state.currentDay];
       const total = day.spots.reduce((sum, sp) => sum + (Number(sp.ticket) || 0), 0);
@@ -512,15 +596,127 @@ const App = {
     try { raw = JSON.parse(localStorage.getItem('tripItinerary_v1') || '{}'); } catch (e) {}
     raw[spotId] = raw[spotId] || {};
     raw[spotId][field] = value;
-    if (field === 'note') raw[spotId].editedBy = this.state.userName || '旅伴';
     localStorage.setItem('tripItinerary_v1', JSON.stringify(raw));
     this.postToSheet({ sheet: 'itinerary', spotId, field, value });
   },
 
-  /* ---------- 設定（旅伴／公積金） ---------- */
+  persistDeleteSpot(spotId) {
+    let raw = {};
+    try { raw = JSON.parse(localStorage.getItem('tripItinerary_v1') || '{}'); } catch (e) {}
+    delete raw[spotId];
+    localStorage.setItem('tripItinerary_v1', JSON.stringify(raw));
+    this.postToSheet({ sheet: 'itinerary', action: 'delete', spotId });
+  },
+
+  persistOrder(dayId, order) {
+    let raw = {};
+    try { raw = JSON.parse(localStorage.getItem('tripOrder_v1') || '{}'); } catch (e) {}
+    raw[dayId] = order;
+    localStorage.setItem('tripOrder_v1', JSON.stringify(raw));
+    this.postToSheet({ sheet: 'itinerary', action: 'reorder', dayId, order });
+  },
+
+  /* ---------- 景點：重新命名／刪除（底部選單） ---------- */
+
+  openActionSheet(spotId) {
+    this.state.actionSheetSpotId = spotId;
+    this.renderActionSheet();
+  },
+  closeActionSheet() {
+    this.state.actionSheetSpotId = null;
+    this.renderActionSheet();
+  },
+  openRenameFromSheet() {
+    const spot = this.findSpot(this.state.actionSheetSpotId);
+    this.state.renamingSpotId = this.state.actionSheetSpotId;
+    this.state.renameDraft = spot ? spot.name : '';
+    this.state.actionSheetSpotId = null;
+    this.renderActionSheet();
+    this.renderRenameModal();
+  },
+  cancelRename() {
+    this.state.renamingSpotId = null;
+    this.renderRenameModal();
+  },
+  saveRename() {
+    const name = (this.state.renameDraft || '').trim();
+    if (!name) return;
+    const spotId = this.state.renamingSpotId;
+    const spot = this.findSpot(spotId);
+    if (spot) spot.name = name;
+    this.state.renamingSpotId = null;
+    this.persistItinerary(spotId, 'name', name);
+    this.renderRenameModal();
+    this.renderPage();
+  },
+  deleteSpotFromSheet() {
+    const spotId = this.state.actionSheetSpotId;
+    const day = this.findSpotDay(spotId);
+    if (day) day.spots = day.spots.filter(s => s.id !== spotId);
+    if (this.state.expandedSpot === spotId) this.state.expandedSpot = null;
+    this.state.actionSheetSpotId = null;
+    this.persistDeleteSpot(spotId);
+    this.renderActionSheet();
+    this.renderPage();
+  },
+
+  /* ---------- 留言板（多人備註） ---------- */
+
+  updateSpotNotes(spotId, updater) {
+    const spot = this.findSpot(spotId);
+    if (!spot) return;
+    spot.notes = updater(spot.notes || []);
+    this.persistNotes(spotId, spot.notes);
+  },
+
+  persistNotes(spotId, notesArray) {
+    let raw = {};
+    try { raw = JSON.parse(localStorage.getItem('tripItinerary_v1') || '{}'); } catch (e) {}
+    raw[spotId] = raw[spotId] || {};
+    raw[spotId].notes = notesArray;
+    localStorage.setItem('tripItinerary_v1', JSON.stringify(raw));
+    this.setSync('saving');
+    this.postToSheet({ sheet: 'itinerary', spotId, field: 'notes', value: notesArray });
+  },
+
+  submitNote(spotId) {
+    const text = (this.state.newNoteDrafts[spotId] || '').trim();
+    if (!text) return;
+    const note = { id: 'n' + Date.now(), user: this.state.userName || '旅伴', text, ts: Date.now() };
+    this.updateSpotNotes(spotId, notes => [...notes, note]);
+    this.state.newNoteDrafts[spotId] = '';
+    this.renderPage();
+  },
+  startEditNote(spotId, noteId, text) {
+    this.state.editingNoteId = spotId + '|' + noteId;
+    this.state.editDraftText = text;
+    this.renderPage();
+  },
+  cancelEditNote() {
+    this.state.editingNoteId = null;
+    this.state.editDraftText = '';
+    this.renderPage();
+  },
+  saveEditNote(spotId, noteId) {
+    const text = (this.state.editDraftText || '').trim();
+    if (!text) { this.cancelEditNote(); return; }
+    this.updateSpotNotes(spotId, notes => notes.map(n => (n.id === noteId ? { ...n, text, editedAt: Date.now() } : n)));
+    this.state.editingNoteId = null;
+    this.state.editDraftText = '';
+    this.renderPage();
+  },
+  deleteNote(spotId, noteId) {
+    this.updateSpotNotes(spotId, notes => notes.filter(n => n.id !== noteId));
+    this.renderPage();
+  },
+
+  /* ---------- 設定（旅伴／公積金／班機／住宿） ---------- */
 
   saveSettingsLocal() {
-    localStorage.setItem('tripSettings_v1', JSON.stringify({ members: this.state.members, publicFund: this.state.publicFund }));
+    localStorage.setItem('tripSettings_v1', JSON.stringify({
+      members: this.state.members, publicFund: this.state.publicFund,
+      hotels: this.state.hotels, flights: this.state.flights
+    }));
   },
 
   persistSettingsKey(key, value) {
@@ -554,6 +750,48 @@ const App = {
       this.saveSettingsLocal();
       this.persistSettingsKey('publicFund', this.state.publicFund);
     }, 500);
+  },
+
+  /* ---------- 住宿：編輯／刪除（底部選單） ---------- */
+
+  openHotelActionSheet(id) {
+    this.state.hotelActionSheetId = id;
+    this.renderHotelSheet();
+  },
+  closeHotelActionSheet() {
+    this.state.hotelActionSheetId = null;
+    this.renderHotelSheet();
+  },
+  openHotelEditFromSheet() {
+    const h = this.state.hotels.find(x => x.id === this.state.hotelActionSheetId);
+    this.state.editingHotelId = this.state.hotelActionSheetId;
+    this.state.hotelDraft = h ? { ...h } : {};
+    this.state.hotelActionSheetId = null;
+    this.renderHotelSheet();
+    this.renderHotelEditModal();
+  },
+  cancelHotelEdit() {
+    this.state.editingHotelId = null;
+    this.renderHotelEditModal();
+  },
+  saveHotelEdit() {
+    const id = this.state.editingHotelId;
+    const draft = this.state.hotelDraft;
+    this.state.hotels = this.state.hotels.map(h => (h.id === id ? { ...h, ...draft } : h));
+    this.state.editingHotelId = null;
+    this.saveSettingsLocal();
+    this.persistSettingsKey('hotels', this.state.hotels);
+    this.renderHotelEditModal();
+    this.renderPage();
+  },
+  deleteHotelFromSheet() {
+    const id = this.state.hotelActionSheetId;
+    this.state.hotels = this.state.hotels.filter(h => h.id !== id);
+    this.state.hotelActionSheetId = null;
+    this.saveSettingsLocal();
+    this.persistSettingsKey('hotels', this.state.hotels);
+    this.renderHotelSheet();
+    this.renderPage();
   },
 
   /* ---------- 記帳與分帳 ---------- */
@@ -695,17 +933,91 @@ const App = {
     const s = this.state;
     const prev = s.expandedSpot;
     if (prev && prev !== id) {
-      const prevCard = document.querySelector('.spot-card[data-spot="' + prev + '"]');
+      const prevCard = document.querySelector('.spot-outer[data-spot="' + prev + '"]');
       if (prevCard) prevCard.classList.remove('open');
     }
     if (prev === id) {
       s.expandedSpot = null;
-      const card = document.querySelector('.spot-card[data-spot="' + id + '"]');
+      const card = document.querySelector('.spot-outer[data-spot="' + id + '"]');
       if (card) card.classList.remove('open');
     } else {
       s.expandedSpot = id;
-      const card = document.querySelector('.spot-card[data-spot="' + id + '"]');
+      const card = document.querySelector('.spot-outer[data-spot="' + id + '"]');
       if (card) card.classList.add('open');
+    }
+  },
+
+  /* ---------- 拖曳排序 ---------- */
+
+  onDragPointerDown(spotId, index, e) {
+    e.preventDefault();
+    e.stopPropagation();
+    const outer = e.target.closest('.spot-outer');
+    const rowH = outer ? (outer.offsetHeight + 12) : ROW_H_FALLBACK;
+
+    const s = this.state;
+    s.dragSpotId = spotId;
+    s.dragOriginIndex = index;
+    s.dragHoverIndex = index;
+    s.dragStartY = e.clientY;
+    s.dragCurrentY = e.clientY;
+    s.dragRowHeight = rowH;
+    if (s.expandedSpot === spotId) s.expandedSpot = null;
+
+    if (outer) outer.classList.add('dragging');
+
+    this._dragMove = (ev) => this.onDragPointerMove(ev);
+    this._dragEnd = (ev) => this.onDragPointerUp(ev);
+    document.addEventListener('pointermove', this._dragMove);
+    document.addEventListener('pointerup', this._dragEnd);
+  },
+
+  onDragPointerMove(e) {
+    const s = this.state;
+    if (!s.dragSpotId) return;
+    const deltaY = e.clientY - s.dragStartY;
+    const day = s.days[s.currentDay];
+    const maxIndex = day.spots.length - 1;
+    const rawIndex = s.dragOriginIndex + Math.round(deltaY / s.dragRowHeight);
+    const hoverIndex = Math.max(0, Math.min(maxIndex, rawIndex));
+    s.dragCurrentY = e.clientY;
+    s.dragHoverIndex = hoverIndex;
+    this.updateDragVisuals(deltaY);
+  },
+
+  updateDragVisuals(deltaY) {
+    const s = this.state;
+    const outers = document.querySelectorAll('.spot-outer');
+    outers.forEach((el, idx) => {
+      if (el.dataset.spot === s.dragSpotId) {
+        el.style.transform = 'translateY(' + deltaY + 'px) scale(1.02)';
+        return;
+      }
+      let shiftPx = 0;
+      if (s.dragHoverIndex > s.dragOriginIndex && idx > s.dragOriginIndex && idx <= s.dragHoverIndex) shiftPx = -s.dragRowHeight;
+      else if (s.dragHoverIndex < s.dragOriginIndex && idx >= s.dragHoverIndex && idx < s.dragOriginIndex) shiftPx = s.dragRowHeight;
+      el.style.transform = 'translateY(' + shiftPx + 'px)';
+    });
+  },
+
+  onDragPointerUp() {
+    document.removeEventListener('pointermove', this._dragMove);
+    document.removeEventListener('pointerup', this._dragEnd);
+    const s = this.state;
+    const { dragSpotId, dragOriginIndex, dragHoverIndex, currentDay } = s;
+
+    if (dragSpotId && dragOriginIndex !== dragHoverIndex) {
+      const day = s.days[currentDay];
+      const spots = day.spots.slice();
+      const [moved] = spots.splice(dragOriginIndex, 1);
+      spots.splice(dragHoverIndex, 0, moved);
+      day.spots = spots;
+      s.dragSpotId = null; s.dragOriginIndex = null; s.dragHoverIndex = null;
+      this.persistOrder(day.id, day.spots.map(sp => sp.id));
+      this.renderPage();
+    } else {
+      s.dragSpotId = null; s.dragOriginIndex = null; s.dragHoverIndex = null;
+      this.renderPage();
     }
   },
 
@@ -717,6 +1029,10 @@ const App = {
     this.renderPage();
     this.renderCurrency();
     this.renderModal();
+    this.renderActionSheet();
+    this.renderRenameModal();
+    this.renderHotelSheet();
+    this.renderHotelEditModal();
     this.setSync(this.state.syncState);
   },
 
@@ -777,7 +1093,9 @@ const App = {
 
     const hotels = s.hotels.map(h =>
       '<div class="card hotel-card">' +
-        '<div class="hotel-name">' + esc(h.name) + '</div>' +
+        '<div class="hotel-head-row"><div class="hotel-name">' + esc(h.name) + '</div>' +
+          '<div class="kebab-btn press90" data-act="hotel-menu" data-arg="' + esc(h.id) + '">' +
+          '<div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>' +
         '<div class="hotel-io">' +
           '<div><div class="hotel-io-label">入住</div><div class="hotel-io-val">' + esc(h.checkIn) + '</div></div>' +
           '<div><div class="hotel-io-label">退房</div><div class="hotel-io-val">' + esc(h.checkOut) + '</div></div>' +
@@ -876,18 +1194,52 @@ const App = {
       '<div id="day-content">' + this.dayContentHTML() + '</div>';
   },
 
-  dayContentHTML() {
+  noteHTML(spot, note) {
     const s = this.state;
-    const day = s.days[s.currentDay];
-    const total = day.spots.reduce((sum, sp) => sum + (Number(sp.ticket) || 0), 0);
+    const isEditing = s.editingNoteId === (spot.id + '|' + note.id);
+    const isOwner = !!s.userName && note.user === s.userName;
 
-    const spots = day.spots.map(spot => {
-      const open = s.expandedSpot === spot.id;
-      return '<div class="spot-card ' + (open ? 'open' : '') + '" data-spot="' + esc(spot.id) + '">' +
-        '<div class="spot-head press98" data-act="spot-toggle" data-arg="' + esc(spot.id) + '">' +
-          tagHTML(spot.typeLabel) +
-          '<div class="spot-name">' + esc(spot.name) + '</div>' +
-          '<div class="chevron"></div>' +
+    if (isEditing) {
+      return '<div class="note-item"><div class="note-edit-box">' +
+        '<textarea rows="2" data-field="note-edit" data-spot="' + esc(spot.id) + '" data-note="' + esc(note.id) + '">' + esc(s.editDraftText) + '</textarea>' +
+        '<div class="note-edit-actions">' +
+          '<div class="cancel press95" data-act="note-cancel">取消</div>' +
+          '<div class="save press95" data-act="note-save" data-arg="' + esc(spot.id) + '|' + esc(note.id) + '">儲存</div>' +
+        '</div></div></div>';
+    }
+
+    const metaLabel = esc(note.user) + ' · ' + formatNoteTime(note.ts) + (note.editedAt ? '（已編輯）' : '');
+    const ownerActions = isOwner
+      ? '<div class="note-action edit press92" data-act="note-edit" data-arg="' + esc(spot.id) + '|' + esc(note.id) + '">編輯</div>' +
+        '<div class="note-action delete press92" data-act="note-delete" data-arg="' + esc(spot.id) + '|' + esc(note.id) + '">刪除</div>'
+      : '';
+
+    return '<div class="note-item"><div class="note-bubble-wrap">' +
+      '<div class="note-bubble">' + esc(note.text) + '</div>' +
+      '<div class="note-meta-row"><div class="note-meta">' + metaLabel + '</div>' + ownerActions + '</div>' +
+    '</div></div>';
+  },
+
+  spotHTML(spot, day, idx) {
+    const s = this.state;
+    const open = s.expandedSpot === spot.id;
+    const notes = spot.notes || [];
+    const notesHTML = notes.length
+      ? notes.map(n => this.noteHTML(spot, n)).join('')
+      : '<div class="note-empty">還沒有留言，寫下第一則備註吧</div>';
+
+    return '<div class="spot-outer ' + (open ? 'open' : '') + '" data-spot="' + esc(spot.id) + '">' +
+      '<div class="spot-inner">' +
+        '<div class="spot-head-row">' +
+          '<div class="drag-handle press90" data-act="drag-start" data-arg="' + esc(spot.id) + '|' + idx + '">' +
+            '<div class="bar"></div><div class="bar"></div><div class="bar"></div></div>' +
+          '<div class="spot-click press98" data-act="spot-toggle" data-arg="' + esc(spot.id) + '">' +
+            tagHTML(spot.typeLabel) +
+            '<div class="spot-name">' + esc(spot.name) + '</div>' +
+            '<div class="chevron"></div>' +
+          '</div>' +
+          '<div class="kebab-btn press90" data-act="spot-menu" data-arg="' + esc(spot.id) + '">' +
+            '<div class="dot"></div><div class="dot"></div><div class="dot"></div></div>' +
         '</div>' +
         '<div class="spot-panel"><div><div class="spot-panel-inner">' +
           '<div class="row-between ticket-row"><div class="muted-13">門票費用</div>' +
@@ -899,17 +1251,29 @@ const App = {
             '<div class="addr">' + esc(spot.address) + '</div>' +
             '<div class="map-hint">點擊方塊開啟地圖 →</div></div>' +
           '</div>' +
-          '<div class="muted-13" style="margin-bottom:6px;">備註／必買清單</div>' +
-          '<textarea class="input note-input" rows="2" placeholder="輸入備註、必買清單、集合時間提醒..." data-field="note" data-spot="' + esc(spot.id) + '">' + esc(spot.note || '') + '</textarea>' +
-          '<div class="edited-by" data-edited="' + esc(spot.id) + '"' + (spot.editedBy ? '' : ' style="display:none;"') + '>最後編輯：<span>' + esc(spot.editedBy || '') + '</span></div>' +
+          '<div class="notes-label">備註／必買清單</div>' +
+          notesHTML +
+          '<div class="note-new-row">' +
+            '<textarea rows="1" placeholder="輸入備註或必買清單..." data-field="new-note" data-spot="' + esc(spot.id) + '">' + esc(s.newNoteDrafts[spot.id] || '') + '</textarea>' +
+            '<div class="note-submit-btn press94" data-act="note-submit" data-arg="' + esc(spot.id) + '">送出</div>' +
+          '</div>' +
         '</div></div></div>' +
-      '</div>';
-    }).join('');
+      '</div>' +
+    '</div>';
+  },
+
+  dayContentHTML() {
+    const s = this.state;
+    const day = s.days[s.currentDay];
+    const total = day.spots.reduce((sum, sp) => sum + (Number(sp.ticket) || 0), 0);
+
+    const spots = day.spots.map((spot, idx) => this.spotHTML(spot, day, idx)).join('');
 
     return '<div class="day-heading"><span class="day-label">' + esc(day.label) + '</span>' +
       '<span>' + esc(day.dateLabel) + ' ' + esc(day.weekday) + ' · ' + esc(day.theme) + '</span></div>' +
       '<div class="total-card"><div class="total-label">本日門票總花費</div>' +
-      '<div class="total-amt" id="day-total">¥ ' + total.toLocaleString() + '</div></div>' + spots;
+      '<div class="total-amt" id="day-total">¥ ' + total.toLocaleString() + '</div></div>' +
+      '<div class="drag-hint">長按 ☰ 拖曳可調整順序</div>' + spots;
   },
 
   /* ---------- 設定頁 ---------- */
@@ -961,6 +1325,86 @@ const App = {
       '</div>';
   },
 
+  /* ---------- 景點底部選單 / 重新命名 ---------- */
+
+  renderActionSheet() {
+    const s = this.state;
+    const root = document.getElementById('action-sheet-root');
+    if (!s.actionSheetSpotId) { root.innerHTML = ''; return; }
+    const spot = this.findSpot(s.actionSheetSpotId);
+    root.innerHTML =
+      '<div class="sheet-overlay" data-act="action-sheet-close"></div>' +
+      '<div class="sheet-panel-wrap"><div class="sheet-panel">' +
+        '<div class="sheet-title">' + esc(spot ? spot.name : '') + '</div>' +
+        '<div class="sheet-item press98" data-act="spot-rename-open">重新命名景點名稱</div>' +
+        '<div class="sheet-item danger press98" data-act="spot-delete">刪除此景點</div>' +
+        '<div class="sheet-item cancel press98" data-act="action-sheet-close">取消</div>' +
+      '</div></div>';
+  },
+
+  renderRenameModal() {
+    const s = this.state;
+    const root = document.getElementById('rename-root');
+    if (!s.renamingSpotId) { root.innerHTML = ''; return; }
+    root.innerHTML =
+      '<div class="modal-overlay">' +
+        '<div class="modal-box-form" style="max-width:320px;">' +
+          '<div class="modal-title-sm">重新命名景點</div>' +
+          '<input class="input" type="text" style="margin-bottom:18px;" value="' + esc(s.renameDraft) + '" data-field="rename-draft">' +
+          '<div class="form-actions-2">' +
+            '<div class="btn-ghost press97" data-act="rename-cancel">取消</div>' +
+            '<div class="btn-solid-sm press97" data-act="rename-save">儲存</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  },
+
+  /* ---------- 住宿底部選單 / 編輯 ---------- */
+
+  renderHotelSheet() {
+    const s = this.state;
+    const root = document.getElementById('hotel-sheet-root');
+    if (!s.hotelActionSheetId) { root.innerHTML = ''; return; }
+    const hotel = s.hotels.find(h => h.id === s.hotelActionSheetId);
+    root.innerHTML =
+      '<div class="sheet-overlay" data-act="hotel-sheet-close"></div>' +
+      '<div class="sheet-panel-wrap"><div class="sheet-panel">' +
+        '<div class="sheet-title">' + esc(hotel ? hotel.name : '') + '</div>' +
+        '<div class="sheet-item press98" data-act="hotel-edit-open">編輯住宿資訊</div>' +
+        '<div class="sheet-item danger press98" data-act="hotel-delete">刪除此住宿</div>' +
+        '<div class="sheet-item cancel press98" data-act="hotel-sheet-close">取消</div>' +
+      '</div></div>';
+  },
+
+  renderHotelEditModal() {
+    const s = this.state;
+    const root = document.getElementById('hotel-edit-root');
+    if (!s.editingHotelId) { root.innerHTML = ''; return; }
+    const h = s.hotelDraft || {};
+    root.innerHTML =
+      '<div class="modal-overlay">' +
+        '<div class="modal-box-form modal-box-scroll">' +
+          '<div class="modal-title-sm">編輯住宿資訊</div>' +
+          '<div class="field-label-sm">飯店名稱</div>' +
+          '<input class="input input-sm" style="margin-bottom:10px;" type="text" value="' + esc(h.name) + '" data-field="hotel-draft-name">' +
+          '<div class="form-row-2">' +
+            '<div><div class="field-label-sm">入住</div><input class="input input-sm" type="text" value="' + esc(h.checkIn) + '" data-field="hotel-draft-checkin"></div>' +
+            '<div><div class="field-label-sm">退房</div><input class="input input-sm" type="text" value="' + esc(h.checkOut) + '" data-field="hotel-draft-checkout"></div>' +
+          '</div>' +
+          '<div class="field-label-sm">地址</div>' +
+          '<input class="input input-sm" style="margin-bottom:10px;" type="text" value="' + esc(h.address) + '" data-field="hotel-draft-address">' +
+          '<div class="form-row-2" style="margin-bottom:16px;">' +
+            '<div><div class="field-label-sm">電話</div><input class="input input-sm" type="text" value="' + esc(h.phone) + '" data-field="hotel-draft-phone"></div>' +
+            '<div><div class="field-label-sm">確認碼</div><input class="input input-sm" type="text" value="' + esc(h.confirmation) + '" data-field="hotel-draft-confirmation"></div>' +
+          '</div>' +
+          '<div class="form-actions-2">' +
+            '<div class="btn-ghost press97" data-act="hotel-edit-cancel">取消</div>' +
+            '<div class="btn-solid-sm press97" data-act="hotel-edit-save">儲存</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  },
+
   /* ---------- 身分 Modal ---------- */
 
   renderModal() {
@@ -981,7 +1425,7 @@ const App = {
     root.innerHTML =
       '<div class="modal-overlay"><div class="modal-box">' +
         (s.showProfileEdit ? '<div class="modal-close press90" data-act="profile-close"><div class="x"></div></div>' : '') +
-        '<div class="modal-title">' + (s.showOnboarding ? '歡迎旅伴' : '編輯我的資料') + '</div>' +
+        '<div class="modal-title">' + (s.showOnboarding ? '歡迎來到崴崴孟孟幸福旅遊團' : '編輯我的資料') + '</div>' +
         '<div class="modal-sub">輸入名字，讓旅伴知道備註與清單是誰寫的</div>' +
         '<div class="avatar-preview-wrap"><div class="avatar avatar-lg" style="' + previewStyle + '">' +
           (s.photoDraft ? '' : '<div class="avatar-initial" id="draft-initial">' + esc(initial) + '</div>') +
@@ -1012,11 +1456,13 @@ const App = {
       switch (act) {
         case 'tab':
           s.activeTab = arg;
+          s.expandedSpot = null;
           this.renderTabs();
           this.renderPage();
           break;
         case 'day': this.selectDay(Number(arg)); break;
         case 'spot-toggle': this.toggleSpot(arg); break;
+        case 'spot-menu': this.openActionSheet(arg); break;
 
         case 'split-all':
           s.formSplitAll = !s.formSplitAll;
@@ -1053,7 +1499,50 @@ const App = {
           s.photoDraft = null;
           this.renderModal();
           break;
+
+        /* ---- 留言板 ---- */
+        case 'note-submit': this.submitNote(arg); break;
+        case 'note-edit': {
+          const [spotId, noteId] = arg.split('|');
+          const spot = this.findSpot(spotId);
+          const note = spot && (spot.notes || []).find(n => n.id === noteId);
+          this.startEditNote(spotId, noteId, note ? note.text : '');
+          break;
+        }
+        case 'note-cancel': this.cancelEditNote(); break;
+        case 'note-save': {
+          const [spotId, noteId] = arg.split('|');
+          this.saveEditNote(spotId, noteId);
+          break;
+        }
+        case 'note-delete': {
+          const [spotId, noteId] = arg.split('|');
+          this.deleteNote(spotId, noteId);
+          break;
+        }
+
+        /* ---- 景點選單／重新命名 ---- */
+        case 'action-sheet-close': this.closeActionSheet(); break;
+        case 'spot-rename-open': this.openRenameFromSheet(); break;
+        case 'spot-delete': this.deleteSpotFromSheet(); break;
+        case 'rename-cancel': this.cancelRename(); break;
+        case 'rename-save': this.saveRename(); break;
+
+        /* ---- 住宿選單／編輯 ---- */
+        case 'hotel-menu': this.openHotelActionSheet(arg); break;
+        case 'hotel-sheet-close': this.closeHotelActionSheet(); break;
+        case 'hotel-edit-open': this.openHotelEditFromSheet(); break;
+        case 'hotel-delete': this.deleteHotelFromSheet(); break;
+        case 'hotel-edit-cancel': this.cancelHotelEdit(); break;
+        case 'hotel-edit-save': this.saveHotelEdit(); break;
       }
+    });
+
+    document.addEventListener('pointerdown', e => {
+      const el = e.target.closest('[data-act="drag-start"]');
+      if (!el) return;
+      const [spotId, idxStr] = el.dataset.arg.split('|');
+      this.onDragPointerDown(spotId, Number(idxStr), e);
     });
 
     document.addEventListener('input', e => {
@@ -1064,7 +1553,6 @@ const App = {
 
       switch (field) {
         case 'ticket': this.updateSpotField(e.target.dataset.spot, 'ticket', Number(v) || 0); break;
-        case 'note': this.updateSpotField(e.target.dataset.spot, 'note', v); break;
 
         case 'form-payer': s.formPayer = v; break;
         case 'form-amount': s.formAmount = v; break;
@@ -1077,8 +1565,8 @@ const App = {
         case 'jpy-widget': {
           s.jpyValue = v;
           const n = parseFloat(v) || 0;
-          const el = document.getElementById('twd-result');
-          if (el) el.textContent = n > 0 ? (n * RATE).toLocaleString(undefined, { maximumFractionDigits: 1 }) : '0';
+          const twdEl = document.getElementById('twd-result');
+          if (twdEl) twdEl.textContent = n > 0 ? (n * RATE).toLocaleString(undefined, { maximumFractionDigits: 1 }) : '0';
           break;
         }
 
@@ -1090,6 +1578,17 @@ const App = {
           if (btn) btn.classList.toggle('disabled', !v.trim());
           break;
         }
+
+        case 'new-note': s.newNoteDrafts[e.target.dataset.spot] = v; break;
+        case 'note-edit': s.editDraftText = v; break;
+        case 'rename-draft': s.renameDraft = v; break;
+
+        case 'hotel-draft-name': s.hotelDraft.name = v; break;
+        case 'hotel-draft-checkin': s.hotelDraft.checkIn = v; break;
+        case 'hotel-draft-checkout': s.hotelDraft.checkOut = v; break;
+        case 'hotel-draft-address': s.hotelDraft.address = v; break;
+        case 'hotel-draft-phone': s.hotelDraft.phone = v; break;
+        case 'hotel-draft-confirmation': s.hotelDraft.confirmation = v; break;
       }
     });
 
